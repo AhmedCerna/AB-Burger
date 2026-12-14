@@ -53,22 +53,35 @@ svg{max-width:100%}
 .cur2.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(201,164,107,.12)}
 @media(hover:hover) and (pointer:fine){.cur,.cur2{display:block}}
 /* intro */
-.intro{height:260vh;background:var(--cream);color:#14100a;position:relative}
-.intro .stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
-.intro svg{width:100%;height:100%;display:block}
-.intro .foot{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;padding:0 max(5vw,16px) 22px;font-size:14px;color:#5a5245;position:relative;z-index:2}
-.intro .foot b{color:#14100a}
+.intro{height:300vh;background:#0c0b09;color:#fff;position:relative}
+.intro .stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ph{position:absolute;inset:0;overflow:hidden;will-change:transform,clip-path,opacity}
+.ph img,.sph img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.ib{clip-path:inset(100% 0 0 0)}
+.ic{opacity:0}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,11,9,.78) 0%,rgba(12,11,9,.35) 55%,rgba(12,11,9,.1)),linear-gradient(0deg,rgba(12,11,9,.75),transparent 35%);pointer-events:none}
+.ititle{position:absolute;left:max(5vw,16px);bottom:clamp(110px,18vh,190px);z-index:3}
+.ititle .mono{color:#e2c08a;display:block;margin-bottom:14px}
+.ititle .big{font:400 clamp(76px,15vw,230px)/.84 Anton,sans-serif;text-transform:uppercase}
+.ititle .ln{display:block;overflow:hidden}
+.ititle .ln span{display:inline-block;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.ready .ititle .ln span{transform:none}.ititle .ln:nth-child(2) span{transition-delay:.15s}
+.istage{position:absolute;right:max(5vw,16px);top:calc(90px + var(--rb));z-index:3;display:flex;align-items:center;gap:10px;background:rgba(12,11,9,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);padding:8px 14px;border-radius:999px;color:#fff}
+.istage i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,164,107,.25)}
+.intro .foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;padding:0 max(5vw,16px) 22px;font-size:14px;color:#d6cfc2}
+.intro .foot b{color:#fff}
 .cue{display:flex;align-items:center;gap:10px}
-.cue i{width:22px;height:34px;border:2px solid #14100a;border-radius:12px;position:relative}
+.cue i{width:22px;height:34px;border:2px solid #fff;border-radius:12px;position:relative}
 .cue i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold)}
 @media(prefers-reduced-motion:no-preference){.cue i::after{animation:cue 1.6s infinite}@keyframes cue{60%{transform:translateY(10px);opacity:0}}}
-.inside{position:absolute;inset:0;display:grid;place-items:center;background:#0c0b09;color:var(--cream);opacity:0;pointer-events:none;text-align:center;padding:20px}
-.inside h2{font-size:clamp(56px,10vw,150px)}
-.inside p{color:var(--mute);margin-top:12px}
+.inside{position:absolute;inset:0;z-index:3;display:grid;place-items:center;color:#fff;opacity:0;pointer-events:none;text-align:center;padding:20px;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.inside h2{font-size:clamp(60px,11vw,170px)}
+.inside p{color:#ece6da;margin-top:12px;font-size:18px}
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--blk);min-height:100vh;display:flex;align-items:flex-end}
-.sky{position:absolute;inset:0}
-.sky svg{position:absolute;left:-4%;width:108%;bottom:0;height:auto;will-change:transform}
+.sky{position:absolute;inset:-8% -4%}
+.sky img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,9,.96) 8%,rgba(12,11,9,.55) 50%,rgba(12,11,9,.3)),linear-gradient(90deg,rgba(12,11,9,.6),transparent 70%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:140px}
 .hero h1{font-size:clamp(64px,12vw,190px);line-height:.88}
 .hero h1 .ln{display:block;overflow:hidden}
@@ -94,36 +107,41 @@ svg{max-width:100%}
 .marq .row{display:flex;gap:40px;white-space:nowrap;font:400 clamp(44px,7vw,96px)/1 Anton,sans-serif;text-transform:uppercase;will-change:transform}
 .marq .row span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #14100a}
 /* story */
-.story{height:560vh;position:relative;background:#14120e}
-.story .stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background-color:#14120e;background-image:linear-gradient(rgba(201,164,107,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(201,164,107,.08) 1px,transparent 1px);background-size:44px 44px}
-.shead{position:absolute;left:max(5vw,16px);top:clamp(90px,13vh,130px);z-index:3;max-width:min(380px,32vw)}
+.story{height:560vh;position:relative;background:#0c0b09}
+.story .stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0c0b09}
+.sph{position:absolute;inset:0;overflow:hidden;will-change:clip-path,opacity}
+.sph[data-k="1"],.sph[data-k="2"]{clip-path:inset(100% 0 0 0)}
+.sph[data-k="3"]{opacity:0}
+.sshade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(12,11,9,.85) 0%,rgba(12,11,9,.45) 40%,rgba(12,11,9,0) 70%),linear-gradient(0deg,rgba(12,11,9,.6),transparent 30%)}
+.scap{position:absolute;left:max(5vw,16px);bottom:6vh;z-index:3;display:flex;align-items:center;gap:10px;color:#fff;background:rgba(12,11,9,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);padding:8px 14px;border-radius:999px}
+.scap i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.shead{position:absolute;left:max(5vw,16px);top:clamp(90px,13vh,130px);z-index:3;max-width:min(400px,34vw)}
 .shead h2{font-size:clamp(32px,3.6vw,52px)}
-.shead>p{color:#b4a991;font-size:15px;margin-top:14px}
+.shead>p{color:#d6cfc2;font-size:15px;margin-top:14px}
 .slist{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:5px}
-.slist li{display:flex;gap:10px;align-items:center;color:#6f6656;font-size:14px;font-weight:500;transition:color .3s}
+.slist li{display:flex;gap:10px;align-items:center;color:#a99c86;font-size:14px;font-weight:500;transition:color .3s}
 .slist li::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
 .slist li.on{color:#fff}.slist li.on::before{background:var(--gold);border-color:var(--gold)}
-.sclock{position:absolute;right:max(5vw,16px);top:clamp(90px,13vh,130px);z-index:3;text-align:right}
-.sclock .mono{color:#9a8f7c}
+.sclock{position:absolute;right:max(5vw,16px);top:clamp(90px,13vh,130px);z-index:3;text-align:right;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.sclock .mono{color:#ece6da}
 .sclock strong{display:block;font:400 clamp(64px,9vw,128px)/1 Anton,sans-serif;font-variant-numeric:tabular-nums}
-.sclock .meter{width:min(210px,30vw);height:4px;margin:10px 0 0 auto;background:rgba(255,255,255,.12)}
+.sclock .meter{width:min(210px,30vw);height:4px;margin:10px 0 0 auto;background:rgba(255,255,255,.25)}
 .sclock .meter i{display:block;height:100%;width:0;background:var(--gold)}
-.bscene{position:absolute;left:50%;bottom:0;width:min(720px,60vw);height:min(80vh,680px);transform:translateX(-50%);transform-origin:50% 42%}
-.bscene svg{width:100%;height:100%;display:block;overflow:visible}
-.flr{transition:fill .6s}
-.room{position:absolute;inset:0;opacity:0;pointer-events:none}
-.room svg{width:100%;height:100%;display:block}
 .rcap{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);z-index:4;background:rgba(12,11,9,.88);border:1px solid rgba(201,164,107,.4);border-radius:18px;padding:14px 20px;display:flex;gap:22px;align-items:center;opacity:0;white-space:nowrap;backdrop-filter:blur(8px)}
 .rcap b{font:400 26px Anton,sans-serif;display:block;line-height:1}
 .rcap small{color:var(--mute)}
 @media(max-width:860px){
  .shead{max-width:none;right:max(5vw,16px);top:84px}
  .shead>p,.slist{display:none}
- .sclock{top:auto;bottom:4vh;right:max(5vw,16px)}
+ .sclock{top:auto;bottom:12vh;right:max(5vw,16px)}
  .sclock strong{font-size:56px}
- .bscene{width:92vw;height:62vh;bottom:9vh}
+ .sshade{background:linear-gradient(180deg,rgba(12,11,9,.8) 0%,rgba(12,11,9,.1) 40%,rgba(12,11,9,.1) 70%,rgba(12,11,9,.7))}
  .rcap{bottom:auto;top:46%;white-space:normal;width:86vw;flex-wrap:wrap;gap:10px 18px}
 }
+.prop .img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.prop:hover .img img{transform:scale(1.07)}
+.mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 /* light band (listings) */
 .light{--bg:#f3ede2;--bg2:#e9e1d2;--card:#fffdf8;--ink:#14100a;--mute:#6b6255;--line:#ddd3c2;--brass:#9a7440;background:var(--bg);color:var(--ink);color-scheme:light}
 .light .lead{color:var(--mute)}
@@ -243,32 +261,20 @@ footer a{color:var(--gold2)}
 
 <main id="top">
 <section class="intro" id="intro" aria-label="Leti Realty">
- <div class="stk">
-  <svg viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A tower rises floor by floor beside the Leti Realty name" id="introSvg">
-   <g id="zoomG">
-    <g id="city"><line x1="-600" y1="610" x2="1800" y2="610" stroke="#d6cdbd" stroke-width="2"/>
-    <g fill="none" stroke="#d6cdbd" stroke-width="1.5">
-     <path d="M640 610V430h70v180M960 610V380h90v230M1060 610V470h60v140M590 610V500h40v110"/>
-    </g>
-    <g id="tower"></g></g>
-    <g id="leti">
-     <text x="70" y="390" font-family="Anton,Impact,sans-serif" font-size="250" fill="#14100a" textLength="470" lengthAdjust="spacingAndGlyphs">LETI</text>
-     <text x="74" y="470" font-family="Anton,Impact,sans-serif" font-size="74" fill="#9a7440" textLength="462" lengthAdjust="spacingAndGlyphs">REALTY</text>
-     <text x="76" y="520" font-family="JetBrains Mono,monospace" font-size="15" letter-spacing="4" fill="#5a5245">WESTLANDS · NAIROBI · SINCE 2020</text>
-    </g>
-   </g>
-  </svg>
-  <div class="foot"><span><b>Premium homes · Commercial · Off-plan</b><br>West Park Towers, Westlands</span><span class="cue"><i></i>Scroll to step inside</span></div>
+ <div class="stk" id="istk">
+  <div class="ph ia" id="ia"><img src="img/intro-a.jpg" alt="A tower crane beside a building under construction"></div>
+  <div class="ph ib" id="ib"><img src="img/intro-b.jpg" alt="A finished glass apartment tower"></div>
+  <div class="ph ic" id="ic"><img src="img/intro-c.jpg" alt="A living room with a city view"></div>
+  <div class="shade" id="ishade"></div>
+  <div class="istage mono" id="istage"><i></i><span>Under construction</span></div>
+  <div class="ititle" id="ititle"><span class="mono">Westlands · Nairobi · Since 2020</span><div class="big"><span class="ln"><span>Leti</span></span><span class="ln"><span class="gold">Realty</span></span></div></div>
+  <div class="foot" id="ifoot"><span><b>Premium homes · Commercial · Off-plan</b><br>West Park Towers, Westlands</span><span class="cue"><i></i>Scroll to step inside</span></div>
   <div class="inside" id="inside"><div><h2>Step inside.</h2><p>Homes worth arriving at, across Nairobi.</p></div></div>
  </div>
 </section>
 
 <section class="hero" id="hero">
- <div class="sky" id="sky" aria-hidden="true">
-  <svg viewBox="0 0 1600 700" data-d="0.15"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0b09"/><stop offset=".7" stop-color="#2b1d14"/><stop offset="1" stop-color="#5e3a22"/></linearGradient></defs><rect width="1600" height="700" fill="url(#hs)"/><circle cx="1240" cy="250" r="70" fill="#e9d3a8" opacity=".85"/><circle cx="1240" cy="250" r="140" fill="#e9d3a8" opacity=".06"/></svg>
-  <svg viewBox="0 0 1600 700" data-d="0.4" id="skyMid"></svg>
-  <svg viewBox="0 0 1600 700" data-d="0.8" id="skyFront"></svg>
- </div>
+ <div class="sky" id="sky" aria-hidden="true"><img src="img/hero.jpg" alt=""></div>
  <div class="wrap">
   <div class="hgrid">
    <h1><span class="ln"><span>Homes</span></span><span class="ln"><span>worth</span></span><span class="ln"><span class="gold">arriving at.</span></span></h1>
@@ -288,16 +294,18 @@ footer a{color:var(--gold2)}
 
 <section class="story" id="build" aria-label="An off-plan home from empty plot to keys in hand">
  <div class="stk">
+  <div class="sph" data-k="0"><img src="img/s1.jpg" alt="Cranes over a building site at sunset" loading="lazy"></div>
+  <div class="sph" data-k="1"><img src="img/s2.jpg" alt="A concrete frame rising beside a crane" loading="lazy"></div>
+  <div class="sph" data-k="2"><img src="img/s3.jpg" alt="A finished apartment block" loading="lazy"></div>
+  <div class="sph" data-k="3"><img src="img/s4.jpg" alt="A finished living room with a city view" loading="lazy"></div>
+  <div class="sshade"></div>
   <div class="shead">
    <h2>Empty plot.<br><span class="gold">Keys in hand.</span></h2>
    <p>Buying off-plan, explained in one scroll: watch a Westlands block go up, then step into your apartment.</p>
-   <ul class="slist" id="slist"><li class="on">Empty plot</li><li>Foundations</li><li>Floors go up</li><li>Finishing</li><li>Your apartment</li></ul>
+   <ul class="slist" id="slist"><li class="on">Site ready</li><li>Frame goes up</li><li>Building finished</li><li>Your apartment</li></ul>
   </div>
   <div class="sclock"><span class="mono">Month</span><strong id="months">00</strong><div class="meter"><i id="meter"></i></div></div>
-  <div class="bscene" id="bscene">
-   <svg viewBox="0 0 600 640" id="bsvg" aria-hidden="true"></svg>
-  </div>
-  <div class="room" id="room" aria-hidden="true"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" id="roomSvg"></svg></div>
+  <div class="scap mono" id="scap"><i></i><span>Site ready</span></div>
   <div class="rcap" id="rcap"><div><small class="mono">Unit 7B · Westlands</small><b>3 bed · 180 m²</b></div><div><small class="mono">Off-plan from</small><b class="gold">KES 24M</b></div><a class="btn pri" href="#ridge" style="min-height:42px">See units</a></div>
  </div>
 </section>
@@ -370,7 +378,7 @@ footer a{color:var(--gold2)}
    <div><h4>Explore</h4><a href="#homes">Homes</a><br><a href="#ridge">Projects</a><br><a href="#value">Valuation</a></div>
   </div>
   <div class="giant" aria-hidden="true">Leti Realty</div>
-  <div class="demo"><span>Example website made for Leti Realty by Bariga Digital. The homes, prices and text are placeholders, ready to be replaced with your real listings.</span><a href="https://wa.me/254114347008?text=Hi%20Bariga%20Digital%2C%20this%20is%20Leti%20Realty.%20We%20saw%20the%20example%20website%20you%20made%20for%20us%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Talk to Bariga Digital →</a></div>
+  <div class="demo"><span>Example website made for Leti Realty by Bariga Digital. Photos from Pexels. The homes, prices and text are placeholders, ready to be replaced with your real listings.</span><a href="https://wa.me/254114347008?text=Hi%20Bariga%20Digital%2C%20this%20is%20Leti%20Realty.%20We%20saw%20the%20example%20website%20you%20made%20for%20us%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Talk to Bariga Digital →</a></div>
  </div>
 </footer>
 
@@ -549,100 +557,58 @@ const ease=t=>1-Math.pow(1-t,3);
 const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/((r.height-innerHeight)||1))};
 const NS='http://www.w3.org/2000/svg';
 
-// ---- intro tower ----
-const tower=$('#tower'),FL=12,TX=720,TW=200,FH=36,GROUND=610;
-const wins=[];let th='';
-for(let i=0;i<FL;i++){const y=GROUND-(i+1)*FH;th+=`<g class="tf" data-i="${i}"><rect x="${TX}" y="${y}" width="${TW}" height="${FH}" fill="#14100a"/><rect x="${TX}" y="${y+FH-3}" width="${TW}" height="3" fill="#2b241a"/>`;
- for(let w=0;w<4;w++){th+=`<rect class="tw" x="${TX+14+w*46}" y="${y+8}" width="36" height="20" fill="#3a3329"/>`}th+='</g>'}
-th+=`<rect x="${TX-8}" y="${GROUND-FL*FH-12}" width="${TW+16}" height="12" fill="#9a7440" class="tf" data-i="${FL}"/><rect x="${TX+TW/2-3}" y="${GROUND-FL*FH-60}" width="6" height="48" fill="#14100a" class="tf" data-i="${FL}"/>`;
-tower.innerHTML=th;
-const tfs=[...tower.querySelectorAll('.tf')],tws=[...tower.querySelectorAll('.tw')];
-const order=tws.map((_,i)=>i).sort((a,b)=>((a*37)%23)-((b*37)%23));
-// zoom target: floor 7, window 2
-let ZX,ZY;const isvg=$('#introSvg'),city=$('#city');
-function layout(){const port=innerWidth/innerHeight<.85;let dx=0,dy=0;
- if(port){isvg.setAttribute('viewBox','0 40 700 1100');$('#leti').dataset.base='40 -10';dx=-470;dy=470}
- else{isvg.setAttribute('viewBox','0 0 1200 680');$('#leti').dataset.base='0 0'}
- city.setAttribute('transform',`translate(${dx} ${dy})`);ZX=TX+14+2*46+18+dx;ZY=GROUND-8*FH+18+dy}
-layout();addEventListener('resize',layout);
+// ---- real photos for listings ----
+const EXT=['h1','h2','h3','h4','h5','h6','h7','h8','h9'],INT=['i1','i2','i3','i4','i5','i6'];
+art=(seed,view)=>{const f=view===0?EXT[(seed-1)%9]:INT[(seed*2+view)%6];return `<img src="img/${f}.jpg" alt="" loading="lazy" decoding="async">`};
+
+// ---- intro: real tower rises, then we step inside ----
+const intro=$('#intro'),ia=$('#ia'),ib=$('#ib'),ic=$('#ic'),iaI=ia.querySelector('img'),ibI=ib.querySelector('img'),icI=ic.querySelector('img');
+const ititle=$('#ititle'),istage=$('#istage'),ifoot=$('#ifoot'),inside=$('#inside'),istk=$('#istk');
 let drop=calm?1:0;
-const leti=$('#leti'),zoomG=$('#zoomG'),inside=$('#inside'),intro=$('#intro');
+const steps=(k,n)=>Math.floor(k*n)/n;
 function paintIntro(){
  const p=prog(intro);
- tfs.forEach(f=>{const i=+f.dataset.i,k=ease(clamp(drop*1.35-i*.03));f.setAttribute('transform',`translate(0 ${-(1-k)*700})`);f.style.opacity=k>0?1:0});
- leti.style.opacity=clamp(drop*2-.4);const lb=leti.dataset.base.split(' ').map(Number);leti.setAttribute('transform',`translate(${lb[0]} ${lb[1]+(1-ease(clamp(drop*1.4-.3)))*40})`);
- const lit=clamp(p/.32);tws.forEach((w,i)=>{w.setAttribute('fill',order.indexOf(i)/tws.length<lit?'#e9c98d':'#3a3329')});
- const z=ease(clamp((p-.34)/.6));const s=1+z*z*46;
- zoomG.setAttribute('transform',`translate(${ZX} ${ZY}) scale(${s}) translate(${-ZX} ${-ZY})`);
- inside.style.opacity=clamp((p-.72)/.2);
+ const a=calm?1:steps(ease(drop),9);
+ ia.style.clipPath=`inset(${(1-a)*100}% 0 0 0)`;
+ iaI.style.transform=`scale(${1.12-ease(drop)*.08+p*.25})`;
+ const b=calm?(p>.3?1:0):steps(ease(clamp((p-.14)/.26)),12);
+ ib.style.clipPath=`inset(${(1-b)*100}% 0 0 0)`;
+ const z=ease(clamp((p-.44)/.36));ibI.style.transform=`scale(${1+z*1.5})`;ib.style.opacity=1-clamp((p-.66)/.12);
+ ic.style.opacity=clamp((p-.62)/.14);icI.style.transform=`scale(${1.35-ease(clamp((p-.62)/.38))*.35})`;
+ const t=1-clamp((p-.32)/.12);ititle.style.opacity=t;ifoot.style.opacity=t;
+ istage.style.opacity=1-clamp((p-.55)/.08);
+ istage.querySelector('span').textContent=b>=1?'Completed':p>.02?'Building · floor '+Math.max(1,Math.round(b*12)):'Under construction';
+ inside.style.opacity=clamp((p-.74)/.12);
 }
-if(!calm){const t0=performance.now()+200;const run=n=>{drop=clamp((n-t0)/1800);paintIntro();if(drop<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
+if(!calm){const t0=performance.now()+250;const run=n=>{drop=clamp((n-t0)/1900);paintIntro();if(drop<1)requestAnimationFrame(run);else istk.classList.add('ready')};requestAnimationFrame(run);setTimeout(()=>istk.classList.add('ready'),900)}else istk.classList.add('ready');
 
-// ---- hero skyline layers ----
-function skyline(seed,base,hmin,hmax,col,winCol,count){let r=seed,o='';const rnd=()=>((r=(r*9301+49297)%233280)/233280);let x=-40;
- while(x<1640){const w=60+rnd()*110,h=hmin+rnd()*(hmax-hmin);o+=`<rect x="${x}" y="${base-h}" width="${w}" height="${h+2}" fill="${col}"/>`;
-  if(winCol)for(let yy=base-h+14;yy<base-10;yy+=22)for(let xx=x+10;xx<x+w-14;xx+=18)if(rnd()<.32)o+=`<rect x="${xx}" y="${yy}" width="8" height="10" fill="${winCol}" opacity="${.5+rnd()*.5}"/>`;
-  if(rnd()<.2)o+=`<rect x="${x+w/2-2}" y="${base-h-30}" width="4" height="30" fill="${col}"/>`;x+=w+4+rnd()*20}return o}
-$('#skyMid').innerHTML=skyline(7,700,180,420,'#1f1812','#7a5a34');
-$('#skyFront').innerHTML=skyline(3,700,60,240,'#0c0b09','#e9c98d')+`<rect x="0" y="690" width="1600" height="10" fill="#0c0b09"/>`;
-const layers=[...document.querySelectorAll('#sky svg')],hero=$('#hero');
+// ---- hero: Nairobi skyline with depth ----
+const hero=$('#hero'),skyI=$('#sky img');
 let mx=0,my=0,tx=0,ty=0;
 if(fine)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-function paintHero(){const r=hero.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const sp=-r.top;
- tx+=(mx-tx)*.08;ty+=(my-ty)*.08;
- layers.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate3d(${-tx*60*d}px,${sp*d*.35-ty*20*d}px,0)`})}
+function paintHero(){const r=hero.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const sp=-r.top/innerHeight;
+ tx+=(mx-tx)*.07;ty+=(my-ty)*.07;skyI.style.transform=`translate3d(${-tx*24}px,${sp*70-ty*14}px,0) scale(${1.06+clamp(sp,0,1)*.08})`}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)hero.classList.add('in')}),{threshold:.25}).observe(hero);
 
 // ---- marquee ----
 const mq=$('#marq');function paintMarq(){const r=mq.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;mq.style.transform=`translateX(${-(innerHeight-r.top)*.45}px)`}
 
-// ---- build story ----
-const bsvg=$('#bsvg');const BF=8,BX=150,BW=300,BFH=52,BG=600;
-let b=`<g id="bg"><line x1="-200" y1="${BG}" x2="800" y2="${BG}" stroke="#c9a46b" stroke-width="2" stroke-dasharray="10 8"/>
-<rect id="plot" x="${BX-40}" y="${BG}" width="${BW+80}" height="22" fill="none" stroke="#c9a46b" stroke-dasharray="6 6"/>
-<text x="${BX-40}" y="${BG+44}" font-family="JetBrains Mono" font-size="12" fill="#9a8f7c" letter-spacing="2">PLOT LR/209 · 0.5 AC</text>
-<rect id="found" x="${BX-16}" y="${BG-14}" width="${BW+32}" height="14" fill="#3a3329" opacity="0"/>`;
-for(let i=0;i<BF;i++){const y=BG-14-(i+1)*BFH;b+=`<g class="bf" data-i="${i}"><rect class="bfr" x="${BX}" y="${y}" width="${BW}" height="${BFH}" fill="none" stroke="#c9a46b" stroke-width="1.5" stroke-dasharray="6 5"/><rect class="slab" x="${BX-10}" y="${y+BFH-5}" width="${BW+20}" height="5" fill="#c9a46b" opacity=".5"/>`;
- for(let w=0;w<5;w++)b+=`<rect class="bw" x="${BX+16+w*56}" y="${y+10}" width="44" height="${BFH-20}" fill="none" stroke="#c9a46b" stroke-opacity=".6"/>`;
- b+=`<text class="blab" x="${BX+BW+18}" y="${y+BFH/2+4}" font-family="JetBrains Mono" font-size="11" fill="#9a8f7c">L${i+1}</text></g>`}
-b+=`<g id="crown" opacity="0"><rect x="${BX-14}" y="${BG-14-BF*BFH-14}" width="${BW+28}" height="14" fill="#c9a46b"/></g>
-<g id="trees" opacity="0">${[60,520,95,480].map((x,i)=>`<g transform="translate(${x} ${BG}) scale(${i>1?.8:1})"><path d="M0 0V-60" stroke="#5a4632" stroke-width="5"/><ellipse cx="0" cy="-74" rx="44" ry="13" fill="#4d5f39"/><ellipse cx="10" cy="-84" rx="26" ry="8" fill="#5f7445"/></g>`).join('')}</g></g>`;
-bsvg.innerHTML=b;
-const bfs=[...bsvg.querySelectorAll('.bf')];
-// room interior
-$('#roomSvg').innerHTML=`<defs><linearGradient id="rw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d14"/><stop offset=".6" stop-color="#c77a4a"/><stop offset="1" stop-color="#f2c58a"/></linearGradient></defs>
-<rect width="1200" height="700" fill="#efe6d6"/>
-<rect x="140" y="70" width="920" height="400" fill="url(#rw)"/>
-${skyline(11,470,60,260,'#1f1812','#f2d49a').replace(/x="(-?[\d.]+)"/g,(m,v)=>`x="${140+(+v)*.58}"`).replace(/width="([\d.]+)"/g,(m,v)=>`width="${(+v)*.58}"`)}
-<rect x="140" y="70" width="920" height="400" fill="none" stroke="#2b241a" stroke-width="10"/>
-<rect x="595" y="70" width="10" height="400" fill="#2b241a"/>
-<rect x="0" y="470" width="1200" height="230" fill="#c9b596"/><rect x="0" y="470" width="1200" height="6" fill="#a89276"/>
-<g class="fu" data-d="0"><rect x="0" y="0" width="1200" height="70" fill="#e5dccb"/><rect x="560" y="0" width="80" height="30" fill="#c9a46b"/><circle cx="600" cy="40" r="10" fill="#fff3d6"/></g>
-<g class="fu" data-d="1"><rect x="300" y="520" width="600" height="120" rx="10" fill="#d9cdb7"/></g>
-<g class="fu" data-d="2"><rect x="330" y="470" width="380" height="80" rx="18" fill="#3b3a35"/><rect x="330" y="440" width="380" height="50" rx="18" fill="#4a4842"/><rect x="350" y="430" width="90" height="46" rx="12" fill="#c9a46b"/><rect x="600" y="430" width="90" height="46" rx="12" fill="#8b6b45"/></g>
-<g class="fu" data-d="3"><rect x="760" y="520" width="150" height="16" rx="6" fill="#2b241a"/><rect x="775" y="536" width="10" height="60" fill="#2b241a"/><rect x="885" y="536" width="10" height="60" fill="#2b241a"/><circle cx="835" cy="505" r="16" fill="#e9c98d"/></g>
-<g class="fu" data-d="4"><rect x="1010" y="380" width="70" height="90" rx="6" fill="#8a6a45"/><path d="M1045 380c-30-60 10-110 0-170" stroke="#4d5f39" stroke-width="6" fill="none"/><g fill="#5f7445"><ellipse cx="1070" cy="250" rx="34" ry="12" transform="rotate(-30 1070 250)"/><ellipse cx="1020" cy="300" rx="32" ry="11" transform="rotate(25 1020 300)"/><ellipse cx="1065" cy="330" rx="28" ry="10" transform="rotate(-20 1065 330)"/></g></g>
-<g class="fu" data-d="5"><path d="M110 470V160l20-8v318" fill="#d9cdb7"/><rect x="40" y="500" width="120" height="8" fill="#2b241a"/><path d="M100 500l-30-150h60z" fill="#efe6d6" stroke="#c9a46b"/></g>`;
-const fus=[...document.querySelectorAll('#roomSvg .fu')];
-const story=$('#build'),bscene=$('#bscene'),room=$('#room'),rcap=$('#rcap'),sl=[...$('#slist').children];let lastSt=-1;
+// ---- off-plan story with real photos ----
+const story=$('#build'),sph=[...document.querySelectorAll('.sph')],simg=sph.map(x=>x.querySelector('img')),rcap=$('#rcap'),scap=$('#scap span'),sl=[...$('#slist').children];let lastSt=-1;
+const SCAP=['Site ready · cranes up','Frame going up','Building finished','Your apartment'];
 function paintStory(){
  const r=story.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=prog(story);
- $('#found').setAttribute('opacity',clamp((p-.05)/.05));
- bfs.forEach((f,i)=>{const s=.1+i*.045,k=calm?(p>s?1:0):ease(clamp((p-s)/.06));f.setAttribute('transform',`translate(0 ${-(1-k)*700})`);f.style.opacity=k>0?1:0});
- const done=p>.5;
- bsvg.querySelectorAll('.bfr').forEach(x=>{x.setAttribute('fill',done?'#efe6d6':'none');x.setAttribute('stroke-dasharray',done?'0':'6 5')});
- bsvg.querySelectorAll('.bw').forEach((x,i)=>x.setAttribute('fill',done?((i*7)%5<3?'#e9c98d':'#5d6a6e'):'none'));
- bsvg.querySelectorAll('.blab').forEach(x=>x.style.opacity=done?0:1);
- $('#crown').setAttribute('opacity',done?1:0);$('#trees').setAttribute('opacity',clamp((p-.5)/.06));$('#plot').style.opacity=done?0:1;
- const z=ease(clamp((p-.62)/.2));
- bscene.style.transform=`translateX(-50%) scale(${1+z*z*7})`;bscene.style.opacity=1-clamp((z-.6)/.4);
- room.style.opacity=clamp((p-.74)/.08);
- fus.forEach(f=>{const d=+f.dataset.d,k=ease(clamp((p-.78-d*.025)/.06));f.setAttribute('transform',`translate(0 ${(1-k)*(d===0?-120:160)})`);f.style.opacity=k});
- const hide=1-clamp((p-.7)/.06);$('.shead').style.opacity=hide;$('.sclock').style.opacity=hide;
- rcap.style.opacity=clamp((p-.93)/.04);rcap.style.pointerEvents=p>.93?'auto':'none';
- $('#months').textContent=String(Math.round(clamp(p/.75)*18)).padStart(2,'0');$('#meter').style.width=clamp(p/.75)*100+'%';
- const st=p<.05?0:p<.1?1:p<.5?2:p<.74?3:4;
- if(st!==lastSt){lastSt=st;sl.forEach((li,i)=>li.classList.toggle('on',i===st))}
+ const r1=calm?(p>.2?1:0):steps(ease(clamp((p-.14)/.2)),10);
+ const r2=calm?(p>.5?1:0):steps(ease(clamp((p-.42)/.2)),12);
+ sph[1].style.clipPath=`inset(${(1-r1)*100}% 0 0 0)`;sph[2].style.clipPath=`inset(${(1-r2)*100}% 0 0 0)`;
+ const r3=clamp((p-.72)/.1);sph[3].style.opacity=r3;
+ simg[0].style.transform=`scale(${1.04+p*.2})`;simg[1].style.transform=`scale(${1.04+clamp((p-.14)/.4)*.15})`;
+ simg[2].style.transform=`scale(${1+ease(clamp((p-.58)/.2))*.9})`;simg[3].style.transform=`scale(${1.3-ease(clamp((p-.72)/.28))*.3})`;
+ const hide=1-clamp((p-.72)/.06);$('.shead').style.opacity=hide;$('.sclock').style.opacity=hide;$('#scap').style.opacity=hide;
+ rcap.style.opacity=clamp((p-.9)/.05);rcap.style.pointerEvents=p>.9?'auto':'none';
+ $('#months').textContent=String(Math.round(clamp(p/.72)*18)).padStart(2,'0');$('#meter').style.width=clamp(p/.72)*100+'%';
+ const st=p<.2?0:p<.5?1:p<.74?2:3;
+ if(st!==lastSt){lastSt=st;sl.forEach((li,i)=>li.classList.toggle('on',i===st));scap.textContent=SCAP[st]}
 }
 
 // ---- ribbon offset for fixed nav ----
