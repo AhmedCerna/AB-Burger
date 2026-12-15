@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Final Find Realtors — example website by Bariga Digital</title>
-<meta name="description" content="Example website prepared for Final Find Realtors by Bariga Digital.">
+<meta name="description" content="Example website prepared for Final Find Realtors by Bariga Digital: houses, apartments and land in Nairobi CBD, Kileleshwa, Karen and Diani.">
+<meta property="og:title" content="Final Find Realtors: an example website by Bariga Digital">
+<meta property="og:description" content="Scroll to find your home: houses, apartments and land in Nairobi and Diani.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://webdevolper.shop/demo/finalfind/">
+<meta property="og:image" content="https://webdevolper.shop/demo/finalfind/img/intro-b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -41,10 +48,18 @@ svg{max-width:100%}
 .pill{display:flex;gap:2px;margin:0 auto;padding:5px;border-radius:999px;background:rgba(8,20,15,.86);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08)}
 .pill a{padding:8px 15px;border-radius:999px;color:#cfd8d1;text-decoration:none;font-size:14px;font-weight:500;transition:.2s}
 .pill a:hover,.pill a.on{background:var(--cream);color:#0b1611}
-.savedbtn{border:1px solid rgba(255,255,255,.1);background:rgba(8,20,15,.86);backdrop-filter:blur(10px);color:#fff;border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;font-size:14px;font-weight:600}
+.savedbtn{white-space:nowrap;border:1px solid rgba(255,255,255,.1);background:rgba(8,20,15,.86);backdrop-filter:blur(10px);color:#fff;border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;font-size:14px;font-weight:600}
 .savedbtn b{color:var(--gold)}
 .top .btn{min-height:44px;padding:0 18px;font-size:14px;border:0}
-@media(max-width:940px){.pill{display:none}.savedbtn{margin-left:auto}}
+.menubtn{display:none;pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(8,20,15,.86);backdrop-filter:blur(10px);cursor:pointer;place-items:center;align-content:center;gap:5px;padding:0}
+.menubtn i{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .3s}
+.menubtn[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}.menubtn[aria-expanded=true] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:39;background:rgba(8,20,15,.97);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:90px 8vw 40px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav a{color:#fff;text-decoration:none;font:400 44px/1.15 Anton,sans-serif;text-transform:uppercase}
+.mnav a.btn{font:600 16px Inter,sans-serif;text-transform:none;margin-top:24px;align-self:flex-start}
+@media(max-width:940px){.pill{display:none}.menubtn{display:grid;margin-left:auto}.top>.btn.pri{display:none}}
+@media(max-width:420px){.savedbtn{padding:0 12px}.top{gap:8px}}
 @media(max-width:440px){.top .btn{display:none}}
 /* cursor */
 .cur,.cur2{position:fixed;left:0;top:0;pointer-events:none;z-index:99;border-radius:50%;display:none}
@@ -52,31 +67,54 @@ svg{max-width:100%}
 .cur2{width:38px;height:38px;border:1.5px solid rgba(124,198,160,.7);margin:-19px 0 0 -19px;transition:width .25s,height .25s,margin .25s,background .25s}
 .cur2.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(124,198,160,.12)}
 @media(hover:hover) and (pointer:fine){.cur,.cur2{display:block}}
-/* intro */
-.intro{height:300vh;background:#08140f;color:#fff;position:relative}
+/* intro: the find */
+.intro{height:320vh;background:#08140f;color:#fff;position:relative}
 .intro .stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.ph{position:absolute;inset:0;overflow:hidden;will-change:transform,clip-path,opacity}
-.ph img,.sph img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
-.ib{clip-path:inset(100% 0 0 0)}
-.ic{opacity:0}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,15,.78) 0%,rgba(8,20,15,.35) 55%,rgba(8,20,15,.1)),linear-gradient(0deg,rgba(8,20,15,.75),transparent 35%);pointer-events:none}
+.ph{position:absolute;inset:0;overflow:hidden;will-change:transform,opacity}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+#ia img{transform-origin:50% 55%}
+.door{opacity:0}
+.door.l{clip-path:inset(0 50% 0 0)}.door.r{clip-path:inset(0 0 0 50%)}
+.seam{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;z-index:2;background:linear-gradient(180deg,transparent,rgba(255,255,255,.9),transparent);opacity:0;box-shadow:0 0 40px 12px rgba(255,248,230,.55)}
+.shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(8,20,15,.8) 0%,rgba(8,20,15,.35) 55%,rgba(8,20,15,.15)),linear-gradient(0deg,rgba(8,20,15,.8),transparent 38%);pointer-events:none}
+.pin{position:absolute;left:50%;top:55%;z-index:3;width:0;height:0}
+.pin .dot{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.pin .ring{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:1.5px solid var(--gold2);opacity:0}
+@media(prefers-reduced-motion:no-preference){.pin .ring{animation:ring 2.2s cubic-bezier(.2,.7,.1,1) infinite}.pin .ring+.ring{animation-delay:1.1s}@keyframes ring{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.6);opacity:0}}}
+.pin .tag{position:absolute;left:18px;top:-44px;white-space:nowrap;background:#fff;color:#0b1611;font:600 13px Inter,sans-serif;padding:8px 12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.pin .tag small{display:block;font:500 11px 'JetBrains Mono',monospace;color:#2f7d58;letter-spacing:.06em;text-transform:uppercase}
+.finder{position:absolute;right:max(5vw,16px);top:calc(92px + var(--rb));z-index:4;width:min(360px,90vw);background:rgba(8,20,15,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.finder .q{display:flex;align-items:center;gap:10px;background:#fff;color:#0b1611;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:500;min-height:44px}
+.finder .q svg{flex:none;color:#2f7d58}
+.finder .q .caret{display:inline-block;width:2px;height:16px;background:#2f7d58;margin-left:1px;vertical-align:-3px}
+@media(prefers-reduced-motion:no-preference){.finder .q .caret{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}}
+.finder .st{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;font-size:13px;color:#cfd8d1}
+.finder .st b{font:400 30px/1 Anton,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.finder .bar{height:3px;background:rgba(255,255,255,.18);border-radius:3px;margin-top:10px;overflow:hidden}
+.finder .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.finder .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.finder .chips span{font-size:11.5px;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#cfd8d1;transition:.35s}
+.finder .chips span.on{background:var(--gold);border-color:var(--gold);color:#08140f}
 .ititle{position:absolute;left:max(5vw,16px);bottom:clamp(110px,18vh,190px);z-index:3}
 .ititle .mono{color:#a9e0c3;display:block;margin-bottom:14px}
 .ititle .big{font:400 clamp(76px,15vw,230px)/.84 Anton,sans-serif;text-transform:uppercase}
 .ititle .ln{display:block;overflow:hidden}
 .ititle .ln span{display:inline-block;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
 .ready .ititle .ln span{transform:none}.ititle .ln:nth-child(2) span{transition-delay:.15s}
-.istage{position:absolute;right:max(5vw,16px);top:calc(90px + var(--rb));z-index:3;display:flex;align-items:center;gap:10px;background:rgba(8,20,15,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);padding:8px 14px;border-radius:999px;color:#fff}
-.istage i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(124,198,160,.25)}
 .intro .foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;padding:0 max(5vw,16px) 22px;font-size:14px;color:#cfd8d1}
 .intro .foot b{color:#fff}
 .cue{display:flex;align-items:center;gap:10px}
 .cue i{width:22px;height:34px;border:2px solid #fff;border-radius:12px;position:relative}
 .cue i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold)}
 @media(prefers-reduced-motion:no-preference){.cue i::after{animation:cue 1.6s infinite}@keyframes cue{60%{transform:translateY(10px);opacity:0}}}
+.found{position:absolute;left:max(5vw,16px);bottom:clamp(90px,14vh,150px);z-index:3;opacity:0;max-width:560px}
+.found .mono{color:#a9e0c3}
+.found h2{font-size:clamp(44px,6.4vw,96px);margin-top:10px}
+.found p{color:#e6ece7;margin-top:10px;font-size:16px}
 .inside{position:absolute;inset:0;z-index:3;display:grid;place-items:center;color:#fff;opacity:0;pointer-events:none;text-align:center;padding:20px;text-shadow:0 4px 40px rgba(0,0,0,.5)}
 .inside h2{font-size:clamp(60px,11vw,170px)}
 .inside p{color:#e6ece7;margin-top:12px;font-size:18px}
+@media(max-width:860px){.finder{left:16px;right:16px;width:auto;top:calc(76px + var(--rb));padding:12px}.finder .chips{display:none}.pin .tag{left:-60px;top:-78px}}
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--blk);min-height:100vh;display:flex;align-items:flex-end}
 .sky{position:absolute;inset:-8% -4%}
@@ -106,37 +144,40 @@ svg{max-width:100%}
 .marq{background:var(--gold);color:#0b1611;overflow:hidden;padding:18px 0;border-block:1px solid #000}
 .marq .row{display:flex;gap:40px;white-space:nowrap;font:400 clamp(44px,7vw,96px)/1 Anton,sans-serif;text-transform:uppercase;will-change:transform}
 .marq .row span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #0b1611}
-/* story */
-.story{height:560vh;position:relative;background:#08140f}
-.story .stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#08140f}
-.sph{position:absolute;inset:0;overflow:hidden;will-change:clip-path,opacity}
-.sph[data-k="1"],.sph[data-k="2"]{clip-path:inset(100% 0 0 0)}
-.sph[data-k="3"]{opacity:0}
-.sshade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(8,20,15,.85) 0%,rgba(8,20,15,.45) 40%,rgba(8,20,15,0) 70%),linear-gradient(0deg,rgba(8,20,15,.6),transparent 30%)}
-.scap{position:absolute;left:max(5vw,16px);bottom:6vh;z-index:3;display:flex;align-items:center;gap:10px;color:#fff;background:rgba(8,20,15,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);padding:8px 14px;border-radius:999px}
-.scap i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.shead{position:absolute;left:max(5vw,16px);top:clamp(90px,13vh,130px);z-index:3;max-width:min(400px,34vw)}
-.shead h2{font-size:clamp(32px,3.6vw,52px)}
-.shead>p{color:#cfd8d1;font-size:15px;margin-top:14px}
-.slist{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:5px}
-.slist li{display:flex;gap:10px;align-items:center;color:#93a89c;font-size:14px;font-weight:500;transition:color .3s}
-.slist li::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
-.slist li.on{color:#fff}.slist li.on::before{background:var(--gold);border-color:var(--gold)}
-.sclock{position:absolute;right:max(5vw,16px);top:clamp(90px,13vh,130px);z-index:3;text-align:right;text-shadow:0 2px 30px rgba(0,0,0,.5)}
-.sclock .mono{color:#e6ece7}
-.sclock strong{display:block;font:400 clamp(64px,9vw,128px)/1 Anton,sans-serif;font-variant-numeric:tabular-nums}
-.sclock .meter{width:min(210px,30vw);height:4px;margin:10px 0 0 auto;background:rgba(255,255,255,.25)}
-.sclock .meter i{display:block;height:100%;width:0;background:var(--gold)}
-.rcap{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);z-index:4;background:rgba(8,20,15,.88);border:1px solid rgba(124,198,160,.4);border-radius:18px;padding:14px 20px;display:flex;gap:22px;align-items:center;opacity:0;white-space:nowrap;backdrop-filter:blur(8px)}
-.rcap b{font:400 26px Anton,sans-serif;display:block;line-height:1}
-.rcap small{color:var(--mute)}
+/* areas: sideways tour */
+.areas{height:420vh;position:relative;background:#08140f;color:#fff}
+.areas .stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.areas .stk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(max(5vw,16px) + min(30vw,380px) + 3vw);z-index:2;background:linear-gradient(90deg,#08140f 82%,rgba(8,20,15,0));pointer-events:none}
+.ahead{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(30vw,380px);z-index:3}
+.ahead .mono{color:#a9e0c3}
+.ahead h2{font-size:clamp(40px,4.4vw,66px);margin-top:12px}
+.ahead p{color:#cfd8d1;margin-top:14px;font-size:15px;max-width:34ch}
+.acount{margin-top:28px;display:flex;align-items:baseline;gap:6px;color:#93a89c}
+.acount b{font:400 44px/1 Anton,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.abar{height:3px;background:rgba(255,255,255,.15);margin-top:12px;width:100%;border-radius:3px;overflow:hidden}
+.abar i{display:block;height:100%;width:0;background:var(--gold)}
+.track{display:flex;gap:2.4vw;padding-left:calc(max(5vw,16px) + min(30vw,380px) + 4vw);padding-right:6vw;will-change:transform}
+.acard{flex:none;width:min(54vw,760px);height:min(72vh,620px);position:relative;border-radius:22px;overflow:hidden;background:#0f1d17;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.1,1);opacity:.5;transform:scale(.94)}
+.acard.on{opacity:1;transform:none}
+.acard .aimg{position:absolute;inset:0;overflow:hidden}
+.acard .aimg img{position:absolute;top:0;left:-10%;width:120%;height:100%;object-fit:cover;will-change:transform}
+.acard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,20,15,.92) 0%,rgba(8,20,15,.35) 45%,transparent 70%);pointer-events:none}
+.atxt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(18px,2.6vw,34px)}
+.atxt .mono{color:#a9e0c3}
+.atxt h3{font:400 clamp(44px,5.6vw,86px)/.92 Anton,sans-serif;text-transform:uppercase;margin-top:8px}
+.atxt p{color:#e6ece7;margin-top:8px;font-size:15px;max-width:44ch}
+.atxt dl{display:flex;gap:28px;margin:16px 0 0;flex-wrap:wrap}
+.atxt dt{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#93a89c}
+.atxt dd{margin:4px 0 0;font:400 24px/1 Anton,sans-serif}
 @media(max-width:860px){
- .shead{max-width:none;right:max(5vw,16px);top:84px}
- .shead>p,.slist{display:none}
- .sclock{top:auto;bottom:12vh;right:max(5vw,16px)}
- .sclock strong{font-size:56px}
- .sshade{background:linear-gradient(180deg,rgba(8,20,15,.8) 0%,rgba(8,20,15,.1) 40%,rgba(8,20,15,.1) 70%,rgba(8,20,15,.7))}
- .rcap{bottom:auto;top:46%;white-space:normal;width:86vw;flex-wrap:wrap;gap:10px 18px}
+ .areas .stk{align-items:flex-end;padding-bottom:5vh}
+ .areas .stk::before{display:none}
+ .ahead{top:calc(78px + var(--rb));transform:none;width:auto;right:16px}
+ .ahead p{display:none}.ahead h2{font-size:38px}
+ .acount{margin-top:12px}.acount b{font-size:30px}
+ .track{padding-left:16px;gap:12px}
+ .acard{width:84vw;height:58vh}
+ .atxt h3{font-size:46px}.atxt dd{font-size:20px}.atxt dl{gap:18px}
 }
 .prop .img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.1,1)}
 .prop:hover .img img{transform:scale(1.07)}
@@ -240,6 +281,7 @@ footer .fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
 @media(max-width:760px){footer .fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer h4{color:var(--cream);font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
 footer .giant{font:400 clamp(80px,21vw,330px)/.85 Anton,sans-serif;color:#1f1b15;margin-top:60px;text-transform:uppercase;white-space:nowrap;overflow:hidden;letter-spacing:-.01em}
+footer .bariga{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px;color:var(--mute)}footer .bariga b{color:var(--ink)}footer .bariga a{color:var(--gold);text-decoration:none}footer .bariga a:hover{text-decoration:underline}
 footer .demo{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--gold2)}
 .rv{opacity:0;transform:translateY(36px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.1,1)}
@@ -254,22 +296,33 @@ footer a{color:var(--gold2)}
 
 <div class="top">
  <a class="logo" href="#top"><b>F</b>Final Find Realtors</a>
- <nav class="pill" aria-label="Main"><a href="#build">Off-plan</a><a href="#homes">Homes</a><a href="#ridge">Projects</a><a href="#value">Valuation</a><a href="#contact">Contact</a></nav>
+ <nav class="pill" aria-label="Main"><a href="#areas">Areas</a><a href="#homes">Homes</a><a href="#ridge">Projects</a><a href="#value">Valuation</a><a href="#contact">Contact</a></nav>
+ <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i></button>
  <button class="savedbtn" id="savedBtn" type="button">♥ Saved <b id="savedCount">0</b></button>
  <a class="btn pri" href="#homes">Book a viewing</a>
 </div>
+<nav class="mnav" id="mnav" aria-label="Mobile"><a href="#areas">Areas</a><a href="#homes">Homes</a><a href="#ridge">Projects</a><a href="#value">Valuation</a><a href="#contact">Contact</a><a class="btn pri" href="#homes">Book a viewing</a></nav>
 
 <main id="top">
 <section class="intro" id="intro" aria-label="Final Find Realtors">
  <div class="stk" id="istk">
-  <div class="ph ia" id="ia"><img src="img/intro-a.jpg" alt="A tower crane beside a building under construction"></div>
-  <div class="ph ib" id="ib"><img src="img/intro-b.jpg" alt="A finished glass apartment tower"></div>
-  <div class="ph ic" id="ic"><img src="img/intro-c.jpg" alt="A living room with a city view"></div>
+  <div class="ph" id="ic"><img src="img/intro-c.jpg" alt="A bright living room"></div>
+  <div class="ph" id="ia"><img src="img/intro-a.jpg" alt="Nairobi from the air"></div>
+  <div class="ph door l" id="dl"><img src="img/intro-b.jpg" alt="A modern house with a pool"></div>
+  <div class="ph door r" id="dr" aria-hidden="true"><img src="img/intro-b.jpg" alt=""></div>
+  <div class="seam" id="seam"></div>
   <div class="shade" id="ishade"></div>
-  <div class="istage mono" id="istage"><i></i><span>Under construction</span></div>
+  <div class="pin" id="pin" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="dot"></span><span class="tag"><small id="pinA">Nairobi</small><span id="pinB">Searching…</span></span></div>
+  <div class="finder" id="finder" aria-hidden="true">
+   <div class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span><span id="fq"></span><span class="caret"></span></span></div>
+   <div class="st"><span id="fst">Searching all listings</span><b id="fnum">250</b></div>
+   <div class="bar"><i id="fbar"></i></div>
+   <div class="chips" id="fchips"><span>Karen</span><span>4 bedrooms</span><span>Garden</span><span>Pool</span></div>
+  </div>
   <div class="ititle" id="ititle"><span class="mono">Nairobi CBD · Karen · Kileleshwa · Diani</span><div class="big"><span class="ln"><span>Final</span></span><span class="ln"><span class="gold">Find</span></span></div></div>
-  <div class="foot" id="ifoot"><span><b>Houses · Apartments · Land</b><br>Nairobi CBD</span><span class="cue"><i></i>Scroll to step inside</span></div>
-  <div class="inside" id="inside"><div><h2>Step inside.</h2><p>Homes worth arriving at, across Nairobi.</p></div></div>
+  <div class="foot" id="ifoot"><span><b>Houses · Apartments · Land</b><br>Nairobi CBD</span><span class="cue"><i></i>Scroll to find your home</span></div>
+  <div class="found" id="found"><span class="mono">Match found · Karen</span><h2>This is <span class="gold">the one.</span></h2><p>4 bedrooms · half-acre garden · pool</p></div>
+  <div class="inside" id="inside"><div><h2>Welcome home.</h2><p>We search Nairobi so you don't have to.</p></div></div>
  </div>
 </section>
 
@@ -286,27 +339,21 @@ footer a{color:var(--gold2)}
    <label>Budget<select id="sBudget"><option value="0">Any budget</option><option value="80000000">Up to KES 80M</option><option value="150000000">Up to KES 150M</option><option value="300000000">Up to KES 300M</option></select></label>
    <button class="btn solid" type="submit">Search homes</button>
   </form>
-  <div class="stats rv"><div><strong data-count="250">250</strong><span>Homes listed</span></div><div><strong data-count="7">7</strong><span>Days a week, 9am–5pm</span></div><div><strong data-count="6">6</strong><span>Prime neighbourhoods</span></div></div>
+  <div class="stats rv"><div><strong data-count="250">250</strong><span>Homes listed online</span></div><div><strong data-count="4">4</strong><span>Areas we cover</span></div><div><strong data-count="3">3</strong><span>Houses · Apartments · Land</span></div></div>
  </div>
 </section>
 
 <div class="marq" aria-hidden="true"><div class="row" id="marq"><span>Westlands</span><span>Kileleshwa</span><span>Kilimani</span><span>Runda</span><span>Karen</span><span>Diani</span><span>Westlands</span><span>Kileleshwa</span><span>Kilimani</span><span>Runda</span><span>Karen</span><span>Diani</span></div></div>
 
-<section class="story" id="build" aria-label="An off-plan home from empty plot to keys in hand">
+<section class="areas" id="areas" aria-label="Where we find homes">
  <div class="stk">
-  <div class="sph" data-k="0"><img src="img/s1.jpg" alt="Cranes over a building site at sunset" loading="lazy"></div>
-  <div class="sph" data-k="1"><img src="img/s2.jpg" alt="A concrete frame rising beside a crane" loading="lazy"></div>
-  <div class="sph" data-k="2"><img src="img/s3.jpg" alt="A finished apartment block" loading="lazy"></div>
-  <div class="sph" data-k="3"><img src="img/s4.jpg" alt="A finished living room with a city view" loading="lazy"></div>
-  <div class="sshade"></div>
-  <div class="shead">
-   <h2>Empty plot.<br><span class="gold">Keys in hand.</span></h2>
-   <p>Buying off-plan, explained in one scroll: watch a Kileleshwa block go up, then step into your apartment.</p>
-   <ul class="slist" id="slist"><li class="on">Site ready</li><li>Frame goes up</li><li>Building finished</li><li>Your apartment</li></ul>
-  </div>
-  <div class="sclock"><span class="mono">Month</span><strong id="months">00</strong><div class="meter"><i id="meter"></i></div></div>
-  <div class="scap mono" id="scap"><i></i><span>Site ready</span></div>
-  <div class="rcap" id="rcap"><div><small class="mono">Unit 7B · Kileleshwa</small><b>3 bed · 180 m²</b></div><div><small class="mono">Off-plan from</small><b class="gold">KES 24M</b></div><a class="btn pri" href="#ridge" style="min-height:42px">See units</a></div>
+  <div class="ahead"><span class="mono">Where we work</span><h2>Four places.<br><span class="gold">One team.</span></h2><p>From a city flat near the office to a beach house on the south coast, we know these streets.</p><div class="acount"><b id="anum">01</b><span>/ 04</span></div><div class="abar"><i id="abar"></i></div></div>
+  <div class="track" id="track">
+   <article class="acard"><div class="aimg"><img src="img/a1.jpg" alt="Nairobi city buildings at sunset" loading="lazy"></div><div class="atxt"><span class="mono">01 · City</span><h3>Nairobi CBD</h3><p>Our home base. Apartments close to work, shops and transport.</p><dl><div><dt>Apartments from</dt><dd>KES 8.5M</dd></div><div><dt>Rent from</dt><dd>KES 45K / mo</dd></div></dl></div></article>
+   <article class="acard"><div class="aimg"><img src="img/a2.jpg" alt="A modern apartment block" loading="lazy"></div><div class="atxt"><span class="mono">02 · Apartments</span><h3>Kileleshwa</h3><p>Quiet, leafy streets and family apartments ten minutes from town.</p><dl><div><dt>Apartments from</dt><dd>KES 14M</dd></div><div><dt>Rent from</dt><dd>KES 85K / mo</dd></div></dl></div></article>
+   <article class="acard"><div class="aimg"><img src="img/a3.jpg" alt="A modern villa with a pool" loading="lazy"></div><div class="atxt"><span class="mono">03 · Houses &amp; land</span><h3>Karen</h3><p>Big gardens, stone houses and half-acre plots near the Ngong Hills.</p><dl><div><dt>Houses from</dt><dd>KES 65M</dd></div><div><dt>Land from</dt><dd>KES 65M / acre</dd></div></dl></div></article>
+   <article class="acard"><div class="aimg"><img src="img/a4.jpg" alt="A white-sand beach with palm trees" loading="lazy"></div><div class="atxt"><span class="mono">04 · Coast</span><h3>Diani</h3><p>Beach houses, holiday lets and plots on the south coast.</p><dl><div><dt>Homes from</dt><dd>KES 28M</dd></div><div><dt>Land from</dt><dd>KES 15M / acre</dd></div></dl></div></article>
+ </div>
  </div>
 </section>
 
@@ -372,13 +419,14 @@ footer a{color:var(--gold2)}
  <div class="wrap">
   <div class="cta rv"><h2>Let's find<br><span class="gold">your next address.</span></h2><a class="btn pri" href="#homes">Book a viewing</a></div>
   <div class="fg">
-   <div><a class="logo" href="#top" style="display:inline-flex"><b>F</b>Final Find Realtors</a><p style="margin-top:14px;max-width:34ch">Houses, apartments and land in Nairobi and Diani. Open seven days a week.</p></div>
-   <div><h4>Office</h4>West Park Towers<br>Westlands, Nairobi<br>Mon–Sun, 9am–5pm</div>
-   <div><h4>Services</h4>Sales<br>Lettings<br>Off-plan investment</div>
+   <div><a class="logo" href="#top" style="display:inline-flex"><b>F</b>Final Find Realtors</a><p style="margin-top:14px;max-width:34ch">Houses, apartments and land in Nairobi and Diani.</p></div>
+   <div><h4>Office</h4>Nairobi CBD<br><span style="opacity:.6">Street address and hours:<br>to be added</span></div>
+   <div><h4>What we sell</h4>Houses<br>Apartments<br>Land</div>
    <div><h4>Explore</h4><a href="#homes">Homes</a><br><a href="#ridge">Projects</a><br><a href="#value">Valuation</a></div>
   </div>
   <div class="giant" aria-hidden="true">Final Find Realtors</div>
   <div class="demo"><span>Example website made for Final Find Realtors by Bariga Digital. Photos from Pexels. The homes, prices and text are placeholders, ready to be replaced with your real listings.</span><a href="https://wa.me/254114347008?text=Hi%20Bariga%20Digital%2C%20this%20is%20Final%20Find%20Realtors.%20We%20saw%20the%20example%20website%20you%20made%20for%20us%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Talk to Bariga Digital →</a></div>
+<div class="bariga"><b>Bariga Digital</b><span>Nairobi HQ <a href="tel:+254114347008">+254 114 347 008</a></span><span>Garowe <a href="tel:+252904370000">+252 90 437 0000</a></span><span>Mogadishu <a href="tel:+252907724972">+252 90 772 4972</a></span><span><a href="mailto:hellobarigadigital@webdevolper.shop">hellobarigadigital@webdevolper.shop</a></span></div>
  </div>
 </footer>
 
@@ -542,7 +590,7 @@ function unitShow(i){if(i==null)return;const u=UNITS[i];$('#unitInfo').innerHTML
  const b=$('#unitBtn');if(b)b.onclick=()=>toast('Demo: this would open a reservation form for '+u.n)}
 
 // ---------- valuation ----------
-const PSM={Karen:210000,Runda:225000,Diani:285000,Westlands:240000,Kileleshwa:230000,Kilimani:200000},ACRE={Karen:65e6,Runda:80e6,Diani:120e6,Westlands:150e6,Kileleshwa:110e6,Kilimani:120e6};
+const PSM={Karen:210000,Runda:225000,Diani:150000,Westlands:240000,Kileleshwa:230000,Kilimani:200000},ACRE={Karen:65e6,Runda:80e6,Diani:15e6,Westlands:150e6,Kileleshwa:110e6,Kilimani:120e6};
 function val(){const a=$('#vArea').value,t=+$('#vType').value,m=+$('#vSize').value,l=+$('#vLand').value;$('#vSizeOut').textContent=m;$('#vLandOut').textContent=l;
  const v=PSM[a]*m*t+ACRE[a]*l*.6;$('#vOut').textContent=fmt(v*.92)+' – '+fmt(v*1.08)}
 ['vArea','vType','vSize','vLand'].forEach(id=>$('#'+id).addEventListener('input',val));
@@ -561,24 +609,44 @@ const NS='http://www.w3.org/2000/svg';
 const EXT=['h1','h2','h3','h4','h5','h6','h7','h8','h9'],INT=['i1','i2','i3','i4','i5','i6'];
 art=(seed,view)=>{const f=view===0?EXT[(seed-1)%9]:INT[(seed*2+view)%6];return `<img src="img/${f}.jpg" alt="" loading="lazy" decoding="async">`};
 
-// ---- intro: real tower rises, then we step inside ----
-const intro=$('#intro'),ia=$('#ia'),ib=$('#ib'),ic=$('#ic'),iaI=ia.querySelector('img'),ibI=ib.querySelector('img'),icI=ic.querySelector('img');
-const ititle=$('#ititle'),istage=$('#istage'),ifoot=$('#ifoot'),inside=$('#inside'),istk=$('#istk');
-let drop=calm?1:0;
-const steps=(k,n)=>Math.floor(k*n)/n;
+// ---- intro: zoom into Nairobi, find the house, open it up ----
+const intro=$('#intro'),ia=$('#ia'),ic=$('#ic'),dl=$('#dl'),dr=$('#dr'),seam=$('#seam'),iaI=ia.querySelector('img'),icI=ic.querySelector('img'),dlI=dl.querySelector('img'),drI=dr.querySelector('img');
+const ititle=$('#ititle'),ifoot=$('#ifoot'),inside=$('#inside'),istk=$('#istk'),found=$('#found'),pin=$('#pin'),finder=$('#finder');
+const fq=$('#fq'),fst=$('#fst'),fnum=$('#fnum'),fbar=$('#fbar'),fchipEls=[...$("#fchips").children],pinA=$('#pinA'),pinB=$('#pinB');
+const QUERY='4-bed home with a garden, Karen';
+let drop=calm?1:0,lastQ=-1;
 function paintIntro(){
- const p=prog(intro);
- const a=calm?1:steps(ease(drop),9);
- ia.style.clipPath=`inset(${(1-a)*100}% 0 0 0)`;
- iaI.style.transform=`scale(${1.12-ease(drop)*.08+p*.25})`;
- const b=calm?(p>.3?1:0):steps(ease(clamp((p-.14)/.26)),12);
- ib.style.clipPath=`inset(${(1-b)*100}% 0 0 0)`;
- const z=ease(clamp((p-.44)/.36));ibI.style.transform=`scale(${1+z*1.5})`;ib.style.opacity=1-clamp((p-.66)/.12);
- ic.style.opacity=clamp((p-.62)/.14);icI.style.transform=`scale(${1.35-ease(clamp((p-.62)/.38))*.35})`;
- const t=1-clamp((p-.32)/.12);ititle.style.opacity=t;ifoot.style.opacity=t;
- istage.style.opacity=1-clamp((p-.55)/.08);
- istage.querySelector('span').textContent=b>=1?'Completed':p>.02?'Building · floor '+Math.max(1,Math.round(b*12)):'Under construction';
- inside.style.opacity=clamp((p-.74)/.12);
+ const p=prog(intro),d=ease(drop);
+ // 1) zoom down into the city towards the pin
+ const z=ease(clamp(p/.36));
+ iaI.style.transform=`scale(${1.12-d*.12+z*1.9})`;
+ // 2) the house arrives
+ const h=ease(clamp((p-.26)/.14));
+ dl.style.opacity=dr.style.opacity=h;
+ const hs=1.18-h*.18+clamp((p-.4)/.2)*.04;
+ dlI.style.transform=drI.style.transform=`scale(${hs})`;
+ ia.style.opacity=1-clamp((p-.36)/.06);
+ // 3) it opens down the middle into the living room
+ const o=ease(clamp((p-.58)/.22));
+ dl.style.transform=`translateX(${-o*52}%)`;dr.style.transform=`translateX(${o*52}%)`;
+ seam.style.opacity=clamp((p-.55)/.04)*(1-clamp((p-.66)/.08));
+ icI.style.transform=`scale(${1.25-ease(clamp((p-.58)/.42))*.25})`;
+ // text + finder
+ const t=1-clamp((p-.12)/.1);ititle.style.opacity=t;ifoot.style.opacity=t;
+ pin.style.opacity=(calm?1:clamp(d*1.4))*(1-clamp((p-.3)/.06));
+ pin.style.transform=`translateY(${(1-d)*-60}px)`;
+ found.style.opacity=clamp((p-.4)/.06)*(1-clamp((p-.56)/.05));
+ found.style.transform=`translateY(${(1-clamp((p-.4)/.08))*24}px)`;
+ finder.style.opacity=1-clamp((p-.5)/.06);
+ inside.style.opacity=clamp((p-.76)/.1);
+ const qn=calm?QUERY.length:Math.round(clamp(drop*1.25)*QUERY.length);
+ if(qn!==lastQ){lastQ=qn;fq.textContent=QUERY.slice(0,qn)}
+ const f=clamp(p/.36);
+ const n=p<.02?250:Math.max(1,Math.round(250*Math.pow(1-f,2.4)));
+ fnum.textContent=n;fbar.style.width=(f*100)+'%';
+ fst.textContent=n===1?'Perfect match':f<.35?'Searching all listings':f<.7?'Homes in Karen':'Homes that fit';
+ const c=f<.15?0:f<.4?1:f<.7?2:f<.9?3:4;fchipEls.forEach((x,i)=>x.classList.toggle("on",i<c));
+ pinA.textContent=f<.35?'Nairobi':'Karen';pinB.textContent=n===1?'1 home · found':n+' homes';
 }
 if(!calm){const t0=performance.now()+250;const run=n=>{drop=clamp((n-t0)/1900);paintIntro();if(drop<1)requestAnimationFrame(run);else istk.classList.add('ready')};requestAnimationFrame(run);setTimeout(()=>istk.classList.add('ready'),900)}else istk.classList.add('ready');
 
@@ -593,22 +661,18 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)hero.classList.a
 // ---- marquee ----
 const mq=$('#marq');function paintMarq(){const r=mq.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;mq.style.transform=`translateX(${-(innerHeight-r.top)*.45}px)`}
 
-// ---- off-plan story with real photos ----
-const story=$('#build'),sph=[...document.querySelectorAll('.sph')],simg=sph.map(x=>x.querySelector('img')),rcap=$('#rcap'),scap=$('#scap span'),sl=[...$('#slist').children];let lastSt=-1;
-const SCAP=['Site ready · cranes up','Frame going up','Building finished','Your apartment'];
+// ---- areas: sideways tour ----
+const areaSec=$("#areas"),track=$('#track'),acards=[...track.children],aimgs=acards.map(c=>c.querySelector('img')),anum=$('#anum'),abar=$('#abar');let lastA=-1;
 function paintStory(){
- const r=story.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=prog(story);
- const r1=calm?(p>.2?1:0):steps(ease(clamp((p-.14)/.2)),10);
- const r2=calm?(p>.5?1:0):steps(ease(clamp((p-.42)/.2)),12);
- sph[1].style.clipPath=`inset(${(1-r1)*100}% 0 0 0)`;sph[2].style.clipPath=`inset(${(1-r2)*100}% 0 0 0)`;
- const r3=clamp((p-.72)/.1);sph[3].style.opacity=r3;
- simg[0].style.transform=`scale(${1.04+p*.2})`;simg[1].style.transform=`scale(${1.04+clamp((p-.14)/.4)*.15})`;
- simg[2].style.transform=`scale(${1+ease(clamp((p-.58)/.2))*.9})`;simg[3].style.transform=`scale(${1.3-ease(clamp((p-.72)/.28))*.3})`;
- const hide=1-clamp((p-.72)/.06);$('.shead').style.opacity=hide;$('.sclock').style.opacity=hide;$('#scap').style.opacity=hide;
- rcap.style.opacity=clamp((p-.9)/.05);rcap.style.pointerEvents=p>.9?'auto':'none';
- $('#months').textContent=String(Math.round(clamp(p/.72)*18)).padStart(2,'0');$('#meter').style.width=clamp(p/.72)*100+'%';
- const st=p<.2?0:p<.5?1:p<.74?2:3;
- if(st!==lastSt){lastSt=st;sl.forEach((li,i)=>li.classList.toggle('on',i===st));scap.textContent=SCAP[st]}
+ const r=areaSec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=prog(areaSec);
+ const max=Math.max(0,track.scrollWidth-innerWidth);
+ track.style.transform=`translate3d(${-p*max}px,0,0)`;
+ const mid=innerWidth/2;let best=0,bd=1e9;
+ acards.forEach((c,i)=>{const b=c.getBoundingClientRect(),cx=b.left+b.width/2,dd=Math.abs(cx-mid);if(dd<bd){bd=dd;best=i}
+  if(!calm)aimgs[i].style.transform=`translate3d(${(cx-mid)/innerWidth*-9}%,0,0)`});
+ if(innerWidth>860&&p<.08)best=0;
+ if(best!==lastA){lastA=best;acards.forEach((c,i)=>c.classList.toggle('on',i===best));anum.textContent='0'+(best+1)}
+ abar.style.width=(p*100)+'%';
 }
 
 // ---- ribbon offset for fixed nav ----
@@ -638,10 +702,13 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
  if(calm){el.textContent=n;return}(function f(t){const k=ease(clamp((t-t0)/1400));el.textContent=Math.round(from+(n-from)*k);if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 
+// ---- mobile menu ----
+const mb=$('#menuBtn'),mn=$('#mnav');const setMenu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''};
+mb.addEventListener('click',()=>setMenu(!mn.classList.contains('open')));mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 // ---- nav highlight ----
 const links=[...document.querySelectorAll('.pill a')];
 const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-50% 0px -50% 0px'});
-['build','homes','ridge','value','contact'].forEach(id=>nio.observe(document.getElementById(id)));
+['areas','homes','ridge','value','contact'].forEach(id=>nio.observe(document.getElementById(id)));
 
 chips();list();val();
 })();
