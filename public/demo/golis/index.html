@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Golis Company — example website by Bariga Digital</title>
+<meta name="description" content="Example website prepared for Golis Company by Bariga Digital: step inside the Golis building, explore its floors and book a private viewing.">
+<meta property="og:title" content="Golis Company: an example website by Bariga Digital">
+<meta property="og:description" content="Seven floors of warm stone and dark glass. Step inside the building.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://webdevolper.shop/demo/golis/">
+<meta property="og:image" content="https://webdevolper.shop/demo/golis/img/building.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D161C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/building.jpg">
+<style>
+:root{--ink:#0D161C;--ink2:#15222B;--ink3:#1E2E39;--cream:#F4ECD8;--butter:#EBD9A2;--brass:#C29A45;--sky:#8DB3D1;--mute:#9AA8B2;--line:rgba(244,236,216,.14);--rb:0px;--disp:Archivo,system-ui,sans-serif;--ser:'Instrument Serif',Georgia,serif;--sans:Inter,system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--cream);font:400 17px/1.65 var(--sans);overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.9}
+h1 em,h2 em,h3 em{font-family:var(--ser);font-weight:400;text-transform:none;font-style:italic;letter-spacing:0;color:var(--butter)}
+p{margin:0}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+.wrap{width:min(1260px,90vw);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;cursor:pointer;border:1.5px solid transparent;white-space:nowrap;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--butter);color:var(--ink)}
+.btn.pri:hover{background:var(--cream)}
+.btn.ghost{border-color:rgba(244,236,216,.5);color:var(--cream)}
+.btn.ghost:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+:focus-visible{outline:2.5px solid var(--butter);outline-offset:3px}
+
+.loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;pointer-events:none}
+.loader b{font:800 clamp(60px,12vw,150px)/1 var(--disp);letter-spacing:-.03em;color:var(--cream);overflow:hidden;display:flex}
+.loader b span{display:inline-block}
+.no-js .loader{display:none}
+
+.ribbon{position:relative;z-index:60;background:var(--butter);color:var(--ink);font-size:13px;line-height:1.45;text-align:center;padding:9px 16px}
+.ribbon a{font-weight:700;color:var(--ink)}
+.top{position:fixed;left:0;right:0;top:var(--rb);z-index:50;padding:16px max(3vw,14px);display:flex;align-items:center;gap:14px;transition:transform .45s var(--ease),background .4s}
+.top.hide{transform:translateY(-130%)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);font:800 24px/1 var(--disp);letter-spacing:.02em}
+.logo i{width:30px;height:30px;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.logo i s{background:var(--butter);border-radius:2px}.logo i s:nth-child(2),.logo i s:nth-child(3){background:var(--sky)}
+.nav{display:flex;gap:2px;margin:0 auto;background:rgba(13,22,28,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:5px}
+.nav a{padding:8px 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--cream);transition:background .25s}
+.nav a:hover,.nav a.on{background:rgba(244,236,216,.14)}
+.top>.btn{min-height:44px;padding:0 20px;font-size:14px}
+.menubtn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(13,22,28,.6);backdrop-filter:blur(10px);cursor:pointer;place-items:center;align-content:center;gap:5px;padding:0;margin-left:auto}
+.menubtn i{display:block;width:18px;height:2px;background:var(--cream);border-radius:2px;transition:transform .3s}
+.menubtn[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}.menubtn[aria-expanded=true] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:45;background:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:100px 9vw 40px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav a{font:800 44px/1.1 var(--disp);text-transform:uppercase;color:var(--cream);text-decoration:none}
+.mnav .btn{font:600 16px var(--sans);text-transform:none;margin-top:26px;align-self:flex-start;color:var(--ink)}
+@media(max-width:960px){.nav,.top>.btn{display:none}.menubtn{display:grid}}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--ink)}
+.layer{position:absolute;inset:0;overflow:hidden}
+.layer img{width:100%;height:100%;object-fit:cover}
+.l-bld img{object-position:50% 30%;will-change:transform}
+.l-in{clip-path:inset(50% 50% 50% 50%);opacity:0}
+.l-in img{will-change:transform}
+.l-view{opacity:0}
+.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,22,28,.85) 0%,rgba(13,22,28,.2) 42%,rgba(13,22,28,0) 62%),linear-gradient(180deg,rgba(13,22,28,.45),transparent 22%);pointer-events:none}
+.hcopy{position:absolute;left:max(4vw,18px);right:max(4vw,18px);bottom:calc(clamp(30px,6vh,70px) + var(--rb))}
+.hcopy h1{font-size:clamp(96px,22vw,340px);line-height:.78;letter-spacing:-.045em;color:var(--cream)}
+.hcopy h1 .c{display:inline-block}
+.hcopy .row{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-top:22px}
+.hcopy p{max-width:40ch;font-size:clamp(16px,1.4vw,19px);color:#e9e2cf}
+.hcopy p em{font-family:var(--ser);font-size:1.25em;color:var(--butter)}
+.hcopy .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.step{position:absolute;left:max(4vw,18px);bottom:calc(clamp(40px,9vh,100px) + var(--rb));opacity:0;pointer-events:none;max-width:min(900px,90vw)}
+.step h2{font-size:clamp(56px,9vw,150px);color:var(--cream);text-shadow:0 10px 60px rgba(0,0,0,.35)}
+.step p{margin-top:14px;color:#f1ead8;font-size:17px;max-width:44ch;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.illus{position:absolute;right:max(4vw,16px);bottom:calc(18px + var(--rb));z-index:3;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:rgba(13,22,28,.65);backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--cream);padding:7px 12px;border-radius:999px;opacity:0}
+.dots{position:absolute;right:max(3vw,16px);top:50%;transform:translateY(-50%);display:grid;gap:14px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.dots span{display:flex;align-items:center;gap:10px;justify-content:flex-end;color:rgba(244,236,216,.5);transition:color .3s}
+.dots span::after{content:"";width:16px;height:2px;background:currentColor;transition:width .3s,background .3s}
+.dots span.on{color:var(--cream)}.dots span.on::after{width:30px;background:var(--butter)}
+@media(max-width:760px){.dots{display:none}.hcopy .ctas{width:100%}.hcopy .ctas .btn{flex:1;padding:0 14px}.illus{bottom:auto;top:calc(80px + var(--rb))}}
+
+/* statement */
+.statement{padding:clamp(100px,15vw,200px) 0 clamp(80px,10vw,140px)}
+.statement .eyebrow{display:block;margin-bottom:30px}
+.statement h2{font-size:clamp(40px,6.2vw,104px);line-height:.95;max-width:15ch}
+.statement h2 .wd{display:inline-block;margin-right:.22em}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:clamp(60px,8vw,110px)}
+.sgrid div{background:var(--ink);padding:28px}
+.sgrid b{display:block;font:800 clamp(40px,4.4vw,64px)/1 var(--disp);color:var(--butter)}
+.sgrid span{display:block;margin-top:10px;color:var(--mute);font-size:15px}
+@media(max-width:760px){.sgrid{grid-template-columns:1fr}}
+
+/* floors explorer */
+.floors{background:var(--cream);color:var(--ink);padding:clamp(90px,12vw,160px) 0}
+.floors h2{color:var(--ink)}
+.floors h2 em{color:#9b7a32}
+.fhead{display:flex;justify-content:space-between;align-items:end;gap:24px 60px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,70px)}
+.fhead h2{font-size:clamp(48px,7vw,116px);margin-top:16px}
+.fhead p{max-width:42ch;color:#4b5258}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.bwrap{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(13,22,28,.25);background:var(--ink)}
+.bwrap img{width:100%;height:auto}
+.band{position:absolute;left:6.5%;right:6.6%;border:0;padding:0;background:transparent;cursor:pointer;transition:background .3s}
+.band::after{content:attr(data-l);position:absolute;right:-1px;top:50%;transform:translate(0,-50%);font:800 12px var(--disp);background:var(--ink);color:var(--butter);padding:5px 8px;border-radius:6px 0 0 6px;opacity:0;transition:opacity .3s}
+.band:hover,.band.on{background:rgba(141,179,209,.28);box-shadow:inset 0 0 0 2px var(--sky)}
+.band.on{background:rgba(235,217,162,.32);box-shadow:inset 0 0 0 2px var(--butter)}
+.band:hover::after,.band.on::after{opacity:1}
+.fpanel{position:sticky;top:110px}
+.fnum{font:800 clamp(110px,14vw,220px)/.8 var(--disp);color:var(--ink);letter-spacing:-.05em}
+.fnum small{font:400 .3em var(--ser);font-style:italic;letter-spacing:0;color:#9b7a32;margin-left:10px}
+.fpanel h3{font-size:clamp(30px,3vw,44px);margin:22px 0 12px;color:var(--ink)}
+.fpanel p{color:#4b5258;max-width:44ch}
+.flist{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.flist button{min-width:48px;height:48px;border-radius:14px;border:1.5px solid #cdbf9a;background:transparent;font:800 16px var(--disp);color:var(--ink);cursor:pointer;transition:.25s}
+.flist button:hover{border-color:var(--ink)}
+.flist button[aria-pressed=true]{background:var(--ink);color:var(--butter);border-color:var(--ink)}
+.fnote{margin-top:22px;font-size:13px;color:#6b6f72}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}.fpanel{position:static}}
+
+/* details */
+.details{padding:clamp(90px,12vw,160px) 0}
+.dhead h2{font-size:clamp(48px,7vw,116px);margin-top:16px}
+.dgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(40px,6vw,80px);align-items:start}
+.dcard{margin:0}
+.dcard .im{border-radius:22px;overflow:hidden;background:var(--ink2)}
+.dcard img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.dcard figcaption{margin-top:14px;display:flex;gap:14px;align-items:baseline}
+.dcard figcaption b{font:800 13px var(--disp);color:var(--butter);letter-spacing:.06em}
+.dcard figcaption span{color:var(--mute);font-size:15px}
+.d1{grid-column:1/8}.d1 .im{aspect-ratio:16/9}
+.d2{grid-column:9/13;margin-top:120px}.d2 .im{aspect-ratio:3/5}
+.d3{grid-column:2/7}.d3 .im{aspect-ratio:4/3.2}
+.d4{grid-column:7/12;margin-top:40px}.d4 .im{aspect-ratio:16/8}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr 1fr}.d1,.d4{grid-column:1/-1;margin-top:0}.d2,.d3{grid-column:span 1;margin-top:0}.d2 .im,.d3 .im{aspect-ratio:3/4}}
+
+/* spaces: horizontal */
+.spaces{position:relative;background:var(--ink2);overflow:hidden}
+.spin{height:100vh;height:100svh;display:flex;align-items:center}
+.strack{display:flex;gap:clamp(16px,2vw,28px);padding:0 max(5vw,18px);will-change:transform}
+.sintro{flex:none;width:min(440px,80vw);align-self:center;padding-right:30px}
+.sintro h2{font-size:clamp(48px,6vw,96px);margin:16px 0 18px}
+.sintro p{color:var(--mute)}
+.spanel{flex:none;position:relative;width:min(62vw,880px);height:min(72vh,640px);border-radius:26px;overflow:hidden;background:var(--ink3)}
+.spanel img{position:absolute;top:0;left:-8%;width:116%;height:100%;object-fit:cover;will-change:transform}
+.spanel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,22,28,.85),rgba(13,22,28,.1) 50%,transparent)}
+.spanel .tx{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,3vw,40px);z-index:2}
+.spanel h3{font-size:clamp(48px,6vw,104px)}
+.spanel p{color:#e9e2cf;margin-top:10px;max-width:40ch;font-size:15px}
+.spanel .tag{position:absolute;right:16px;top:16px;z-index:2;font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:rgba(13,22,28,.7);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+@media(max-width:760px){.spin{height:auto;display:block;padding:90px 0}.strack{flex-direction:column;padding:0 18px}.sintro{width:auto;padding:0 0 10px}.spanel{width:100%;height:68vh}}
+
+/* viewing */
+.viewing{padding:clamp(90px,12vw,160px) 0}
+.vcard{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,5vw,80px);background:var(--butter);color:var(--ink);border-radius:34px;padding:clamp(28px,5vw,72px);position:relative;overflow:hidden}
+.vcard h2{color:var(--ink);font-size:clamp(46px,6vw,100px);margin:16px 0 18px}
+.vcard h2 em{color:#7d5e20}
+.vcard .eyebrow{color:#7d5e20}
+.vcard .intro p{color:#3d4247;max-width:38ch}
+form.vf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld label{font:600 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#5b4a22}
+.fld input,.fld select{font:500 16px var(--sans);color:var(--ink);background:var(--cream);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;min-height:52px;width:100%}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid #8a7440;background:transparent;color:var(--ink);font:600 14px var(--sans);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--butter);border-color:var(--ink)}
+.err{grid-column:1/-1;color:#8c2a1c;font-size:14px;font-weight:500}
+.vsend{grid-column:1/-1;display:flex;justify-content:flex-end}
+.vsend .btn{background:var(--ink);color:var(--butter)}
+.ok{display:none}.ok.show{display:block}
+.ok .tick{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--butter);display:grid;place-items:center;font-size:24px}
+.ok h3{font-size:44px;margin:18px 0 10px;color:var(--ink)}
+.ok p{color:#3d4247;max-width:46ch}
+.ok .btn{margin-top:22px;border-color:var(--ink);color:var(--ink)}
+.hidden{display:none!important}
+@media(max-width:900px){.vcard{grid-template-columns:1fr}}
+@media(max-width:520px){form.vf{grid-template-columns:1fr}.vsend .btn{width:100%}}
+
+footer{border-top:1px solid var(--line);padding:clamp(70px,9vw,120px) 0 30px}
+footer .big{font:800 clamp(80px,19vw,300px)/.8 var(--disp);letter-spacing:-.05em;color:var(--cream);overflow-wrap:anywhere}
+footer .big em{display:block;font-family:var(--ser);font-weight:400;font-style:italic;letter-spacing:0;color:var(--butter);font-size:.3em;line-height:1;margin-top:.1em}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-top:clamp(40px,6vw,70px);font-size:15px;color:var(--mute)}
+footer h4{margin:0 0 12px;font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+footer a{text-decoration:none;color:var(--mute)}
+footer a:hover{color:var(--cream);text-decoration:underline}
+.fnav{display:grid;gap:6px}
+.demo{margin-top:50px;border-top:1px solid var(--line);padding-top:22px;font-size:13.5px;color:var(--mute);display:grid;gap:12px}
+.demo .bariga{display:flex;flex-wrap:wrap;gap:6px 22px}
+.demo .bariga b{color:var(--cream)}
+.demo .bariga a{color:var(--butter)}
+.copy{margin-top:18px;font-size:12.5px;opacity:.6}
+@media(max-width:760px){.fcols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+<div class="loader" id="loader" aria-hidden="true"><b><span>G</span><span>O</span><span>L</span><span>I</span><span>S</span></b></div>
+
+<div class="ribbon" id="ribbon">A free example website made for Golis Company by Bariga Digital. The building photo is real; interior photos are illustrative, and floor uses and details are placeholders. <a href="https://wa.me/254186388397?text=Hi%20Bariga%20Digital%2C%20this%20is%20Golis%20Company.%20We%20saw%20the%20example%20website%20you%20made%20for%20us%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Make it yours →</a></div>
+
+<header class="top" id="top">
+ <a class="logo" href="#hero" aria-label="Golis Company"><i aria-hidden="true"><s></s><s></s><s></s><s></s></i>GOLIS</a>
+ <nav class="nav" aria-label="Main"><a href="#floors">Floors</a><a href="#details">The building</a><a href="#spaces">Spaces</a><a href="#viewing">Viewing</a></nav>
+ <a class="btn pri" href="#viewing">Book a viewing</a>
+ <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i></button>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobile"><a href="#floors">Floors</a><a href="#details">The building</a><a href="#spaces">Spaces</a><a href="#viewing">Viewing</a><a class="btn pri" href="#viewing">Book a viewing</a></nav>
+
+<main>
+<section class="hero" id="hero" aria-label="Step inside the Golis building">
+ <div class="layer l-bld" id="lBld"><img id="bImg" src="img/building.jpg" width="1520" height="1618" alt="The Golis building: seven floors of cream stone and dark glass windows, with a gold canopy over the entrance" fetchpriority="high"></div>
+ <div class="layer l-in" id="lIn"><img src="img/i-room.jpg" width="1600" height="1064" alt="" aria-hidden="true"></div>
+ <div class="layer l-view" id="lView"><img src="img/i-view.jpg" width="1600" height="1067" alt="" aria-hidden="true"></div>
+ <div class="shade"></div>
+ <div class="hcopy" id="hcopy">
+  <span class="eyebrow">Golis Company</span>
+  <h1 id="htitle" aria-label="Golis">GOLIS</h1>
+  <div class="row"><p>Seven floors of warm stone and dark glass. <em>Scroll to step inside.</em></p><div class="ctas"><a class="btn pri" href="#viewing">Book a viewing</a><a class="btn ghost" href="#floors">Explore the floors</a></div></div>
+ </div>
+ <div class="step" id="s1"><h2>Through <em>the glass.</em></h2></div>
+ <div class="step" id="s2"><h2>A room, <em>full of light.</em></h2><p>Tall windows bring daylight deep into each floor.</p></div>
+ <div class="step" id="s3"><h2>Every floor, <em>a view.</em></h2><p>Keep scrolling to explore the building floor by floor.</p></div>
+ <span class="illus" id="illus">Illustrative interior</span>
+ <div class="dots" id="dots" aria-hidden="true"><span class="on">Building</span><span>Glass</span><span>Room</span><span>View</span></div>
+</section>
+
+<section class="statement wrap" aria-label="About the building">
+ <span class="eyebrow">The building</span>
+ <h2 id="stmt">Clean lines, warm stone and deep glass, rising above the rooftops.</h2>
+ <div class="sgrid">
+  <div class="rv"><b>7</b><span>Floors, from the entrance to the top</span></div>
+  <div class="rv"><b>Gold</b><span>Canopy over the main entrance</span></div>
+  <div class="rv"><b>Wide</b><span>Open forecourt in front of the building</span></div>
+ </div>
+</section>
+
+<section class="floors" id="floors">
+ <div class="wrap">
+  <div class="fhead"><div><span class="eyebrow">Floor by floor</span><h2 class="split-h">Pick <em>a floor.</em></h2></div><p>Tap a floor on the building, or use the numbers, to see what it could hold. Golis will confirm the real use, size and availability of each floor.</p></div>
+  <div class="fgrid">
+   <div class="bwrap" id="bwrap">
+    <img src="img/building.jpg" width="1520" height="1618" alt="The Golis building, with each floor selectable" loading="lazy">
+   </div>
+   <div class="fpanel" aria-live="polite">
+    <div class="fnum" id="fNum">5<small>th floor</small></div>
+    <h3 id="fName">Upper offices</h3>
+    <p id="fDesc">Big double windows and open floor space, high above the street.</p>
+    <div class="flist" id="flist" role="group" aria-label="Choose a floor"></div>
+    <p class="fnote">Floor uses on this page are examples. They will be replaced with Golis Company's real plans.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="details wrap" id="details">
+ <div class="dhead"><span class="eyebrow">Up close</span><h2 class="split-h">The details <em>make it.</em></h2></div>
+ <div class="dgrid">
+  <figure class="dcard d1"><div class="im"><img class="px" data-speed="-10" src="img/d-entrance.jpg" width="900" height="493" alt="The entrance with its gold canopy, glass doors and planted steps" loading="lazy"></div><figcaption><b>01</b><span>A gold canopy over glass doors, framed by palms and planting.</span></figcaption></figure>
+  <figure class="dcard d2"><div class="im"><img class="px" data-speed="-12" src="img/d-corner.jpg" width="900" height="1525" alt="The tall side of the building with narrow vertical windows" loading="lazy"></div><figcaption><b>02</b><span>Slim vertical windows run up the side.</span></figcaption></figure>
+  <figure class="dcard d3"><div class="im"><img class="px" data-speed="-10" src="img/d-windows.jpg" width="900" height="708" alt="A grid of dark glass windows set into cream stone" loading="lazy"></div><figcaption><b>03</b><span>Dark glass set deep into cream stone.</span></figcaption></figure>
+  <figure class="dcard d4"><div class="im"><img class="px" data-speed="-8" src="img/d-roof.jpg" width="900" height="401" alt="The roofline of the building against the sky" loading="lazy"></div><figcaption><b>04</b><span>A clean roofline over the city.</span></figcaption></figure>
+ </div>
+</section>
+
+<section class="spaces" id="spaces" aria-label="Spaces inside">
+ <div class="spin" id="spin">
+  <div class="strack" id="strack">
+   <div class="sintro"><span class="eyebrow">Inside</span><h2 class="split-h">Spaces <em>to fill.</em></h2><p>Ideas for what each floor could become. These interior photos are illustrative only, until Golis's own interiors are photographed.</p></div>
+   <article class="spanel"><img src="img/i-room.jpg" width="1600" height="1064" alt="Illustrative lounge with tall windows" loading="lazy"><span class="tag">Illustrative</span><div class="tx"><h3>Work</h3><p>Open office floors filled with daylight.</p></div></article>
+   <article class="spanel"><img src="img/i-salon.jpg" width="1600" height="1067" alt="Illustrative sitting room" loading="lazy"><span class="tag">Illustrative</span><div class="tx"><h3>Meet</h3><p>Rooms for clients, boards and teams.</p></div></article>
+   <article class="spanel"><img src="img/i-living.jpg" width="1600" height="1067" alt="Illustrative bright living space" loading="lazy"><span class="tag">Illustrative</span><div class="tx"><h3>Live</h3><p>Bright homes on the upper floors.</p></div></article>
+   <article class="spanel"><img src="img/i-lounge.jpg" width="1600" height="1200" alt="Illustrative lounge with city view" loading="lazy"><span class="tag">Illustrative</span><div class="tx"><h3>Rest</h3><p>Quiet corners above the city.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="viewing wrap" id="viewing">
+ <div class="vcard">
+  <div class="intro"><span class="eyebrow">Private viewing</span><h2>Come <em>see it.</em></h2><p>Tell us what you're looking for and when you'd like to visit. The Golis team will call you to arrange a viewing.</p></div>
+  <div>
+   <form class="vf" id="vf" novalidate>
+    <div class="fld full"><label id="lblI">I'm interested in</label><div class="chips" id="chips" role="group" aria-labelledby="lblI"><button type="button" aria-pressed="true">Office space</button><button type="button" aria-pressed="false">A residence</button><button type="button" aria-pressed="false">A whole floor</button><button type="button" aria-pressed="false">Just looking</button></div></div>
+    <div class="fld"><label for="vName">Your name</label><input id="vName" autocomplete="name"></div>
+    <div class="fld"><label for="vPhone">Phone / WhatsApp</label><input id="vPhone" type="tel" autocomplete="tel" placeholder="+252 …"></div>
+    <div class="fld"><label for="vDate">Preferred day</label><input id="vDate" type="date"></div>
+    <div class="fld"><label for="vTime">Time</label><select id="vTime"><option>Morning</option><option>Midday</option><option>Afternoon</option></select></div>
+    <p class="err" id="vErr" role="alert"></p>
+    <div class="vsend"><button class="btn" type="submit">Request a viewing</button></div>
+   </form>
+   <div class="ok" id="vOk" role="status"><div class="tick">✓</div><h3>Request ready.</h3><p id="vOkTxt"></p><p style="margin-top:10px;font-size:14px">This is an example site, so nothing was sent. On the real website this goes straight to Golis Company's team by WhatsApp or email.</p><button class="btn ghost" type="button" id="vAgain">Make another request</button></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="big">GOLIS<em>Company</em></div>
+  <div class="fcols">
+   <div><p style="max-width:36ch">Seven floors of warm stone and dark glass. Location, contacts and opening hours to be added.</p></div>
+   <div class="fnav"><h4>Explore</h4><a href="#floors">Floors</a><a href="#details">The building</a><a href="#spaces">Spaces</a></div>
+   <div class="fnav"><h4>Visit</h4><a href="#viewing">Book a viewing</a><span>Phone: to be added</span><span>Email: to be added</span></div>
+  </div>
+  <div class="demo">
+   <span>Example website made for Golis Company by Bariga Digital. The building photo is the client's; interior photos are illustrative stock images (Pexels). Floor uses and contact details are placeholders.</span>
+   <div class="bariga"><b>Bariga Digital</b><span>Nairobi HQ <a href="tel:+254186388397">+254 186 388 397</a></span><span>Garowe <a href="tel:+252904370000">+252 90 437 0000</a></span><span>Mogadishu <a href="tel:+252907724972">+252 90 772 4972</a></span><span><a href="mailto:hellobarigadigital@webdevolper.shop">hellobarigadigital@webdevolper.shop</a></span></div>
+  </div>
+  <p class="copy">© <span id="yr"></span> Golis Company · Example design by Bariga Digital</p>
+ </div>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent=new Date().getFullYear();
+
+const rib=$('#ribbon');const navPos=()=>document.documentElement.style.setProperty('--rb',Math.max(0,rib.offsetHeight-scrollY)+'px');
+addEventListener('scroll',navPos,{passive:true});addEventListener('resize',navPos);navPos();
+
+const mb=$('#menuBtn'),mn=$('#mnav');const setMenu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''};
+mb.addEventListener('click',()=>setMenu(!mn.classList.contains('open')));$$('#mnav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+// ---- floor explorer ----
+// bands measured on the building photo (percent of image height)
+const FL=[
+ {k:'6',y:[10,21.3],n:'Top floor',d:'The highest floor, with big double windows and the roofline above.'},
+ {k:'5',y:[21.3,34.4],n:'Upper offices',d:'Big double windows and open floor space, high above the street.'},
+ {k:'4',y:[34.4,45.6],n:'Offices',d:'A full floor of deep-set windows.'},
+ {k:'3',y:[45.6,57.2],n:'Offices',d:'Mid-level floor with deep windows and city views.'},
+ {k:'2',y:[57.2,68],n:'Offices or meeting rooms',d:'Easy to reach from the entrance, with plenty of daylight.'},
+ {k:'1',y:[68,78.8],n:'First floor',d:'Just above the entrance, looking over the forecourt.'},
+ {k:'G',y:[78.8,90],n:'Entrance and reception',d:'The gold-canopied entrance, glass doors and a wide forecourt.'}];
+const bw=$('#bwrap'),fl=$('#flist');
+FL.slice().reverse().forEach(f=>{const b=document.createElement('button');b.type='button';b.textContent=f.k;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',f.k==='G'?'Ground floor':'Floor '+f.k);b.onclick=()=>pick(f.k);fl.appendChild(b)});
+FL.forEach(f=>{const b=document.createElement('button');b.className='band';b.type='button';b.dataset.k=f.k;b.dataset.l=f.k==='G'?'G':f.k;b.style.top=f.y[0]+'%';b.style.height=(f.y[1]-f.y[0])+'%';b.setAttribute('aria-label',f.k==='G'?'Ground floor':'Floor '+f.k);b.onclick=()=>pick(f.k);bw.appendChild(b)});
+const ord=k=>k==='G'?'Ground':k+(k==='1'?'st':k==='2'?'nd':k==='3'?'rd':'th');
+function pick(k){const f=FL.find(x=>x.k===k);
+ $('#fNum').innerHTML=(k==='G'?'G':k)+'<small>'+(k==='G'?'ground floor':ord(k)+' floor')+'</small>';$('#fName').textContent=f.n;$('#fDesc').textContent=f.d;
+ $$('.band').forEach(b=>b.classList.toggle('on',b.dataset.k===k));$$('#flist button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
+ if(window.gsap&&!calm)gsap.fromTo('.fpanel .fnum,.fpanel h3,.fpanel>p:first-of-type',{y:16,opacity:0},{y:0,opacity:1,duration:.5,stagger:.05,ease:'power3.out'})}
+pick('5');
+
+// ---- viewing form ----
+const vf=$('#vf'),vOk=$('#vOk');let want='Office space';
+$$('#chips button').forEach(b=>b.onclick=()=>{want=b.textContent;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);$('#vDate').min=iso(new Date());
+vf.addEventListener('submit',e=>{e.preventDefault();const n=$('#vName').value.trim(),p=$('#vPhone').value.trim(),d=$('#vDate').value;let m='';
+ if(!n)m='Please add your name.';else if(p.replace(/\D/g,'').length<7)m='Please add a phone or WhatsApp number.';else if(!d)m='Please choose a day for the viewing.';
+ $('#vErr').textContent=m;if(m)return;
+ $('#vOkTxt').textContent=`${n}, a viewing for ${want.toLowerCase()} on ${new Date(d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}, ${$('#vTime').value.toLowerCase()}.`;
+ vf.classList.add('hidden');vOk.classList.add('show')});
+$('#vAgain').onclick=()=>{vOk.classList.remove('show');vf.classList.remove('hidden');vf.reset()};
+
+const links=$$('.nav a');const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-50% 0px -50% 0px'});
+['floors','details','spaces','viewing'].forEach(id=>nio.observe(document.getElementById(id)));
+
+// ================= GSAP =================
+const loader=$('#loader');
+if(!window.gsap||!window.ScrollTrigger){loader.remove();$('#lIn').style.display='none';return}
+gsap.registerPlugin(ScrollTrigger);
+
+const ht=$('#htitle');ht.innerHTML=[...ht.textContent].map(c=>`<span class="c" aria-hidden="true">${c}</span>`).join('');
+const stm=$('#stmt');stm.innerHTML=stm.textContent.split(' ').map(w=>`<span class="wd">${w}</span>`).join('');
+$$('.split-h').forEach(h=>{h.innerHTML=h.innerHTML.split('<br>').map(l=>`<span style="display:block;overflow:hidden"><span class="ln" style="display:inline-block">${l}</span></span>`).join('')});
+
+const intro=()=>{gsap.timeline()
+ .from('#loader span',{yPercent:110,duration:.7,ease:'power4.out',stagger:.06})
+ .to('#loader',{clipPath:'inset(0 0 100% 0)',duration:1,ease:'power4.inOut'},'+=.25')
+ .add(()=>loader.remove())
+ .from('#lBld img',{scale:1.25,duration:1.8,ease:'power3.out'},'-=.9')
+ .from('#htitle .c',{yPercent:100,opacity:0,duration:1.1,ease:'power4.out',stagger:.07},'-=1.4')
+ .from('#hcopy .eyebrow,#hcopy .row',{y:24,opacity:0,duration:.9,ease:'power3.out',stagger:.1},'-=.8')
+ .from('.top',{y:-30,opacity:0,duration:.8,ease:'power3.out'},'<')};
+if(calm){loader.remove()}else if(document.readyState==='complete')intro();else addEventListener('load',intro,{once:true});
+setTimeout(()=>{if(document.body.contains(loader))loader.remove()},5000);
+
+const top=$('.top');ScrollTrigger.create({start:'top -120',end:'max',onUpdate:s=>top.classList.toggle('hide',s.direction===1&&!mn.classList.contains('open'))});
+
+// where is the chosen window on screen? (object-fit: cover, position 50% 30%)
+const WIN={x:560/1216,y:366/1294,w:76/1216,h:132/1294};
+const bImg=$('#bImg');
+function winRect(k){const W=bImg.clientWidth,H=bImg.clientHeight,iw=1520,ih=1618,s=Math.max(W/iw,H/ih),w=iw*s,h=ih*s,ox=(W-w)*.5,oy=(H-h)*.3;
+ const cx=ox+WIN.x*w,cy=oy+WIN.y*h,ww=WIN.w*w*k,wh=WIN.h*h*k;return {cx,cy,W,H,t:cy-wh/2,b:H-(cy+wh/2),l:cx-ww/2,r:W-(cx+ww/2)}}
+const clipAt=k=>{const r=winRect(k);return `inset(${r.t}px ${r.r}px ${r.b}px ${r.l}px round 4px)`};
+
+const mm=gsap.matchMedia();
+mm.add('(prefers-reduced-motion: no-preference)',()=>{
+ const dots=$$('#dots span');const setDot=i=>dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+ const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=340%',pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true,
+  onRefresh:()=>{const r=winRect(1);gsap.set('#bImg',{transformOrigin:`${r.cx}px ${r.cy}px`})},
+  onUpdate:s=>{const p=s.progress;setDot(p<.22?0:p<.48?1:p<.75?2:3)}}});
+ const r0=winRect(1);gsap.set('#bImg',{transformOrigin:`${r0.cx}px ${r0.cy}px`});
+ tl.to('#hcopy',{opacity:0,y:-40,duration:.35},0)
+   .to('#bImg',{scale:6,duration:1,ease:'power2.in'},0)
+   .fromTo('#lIn',{clipPath:()=>clipAt(1)},{clipPath:()=>clipAt(6),duration:1,ease:'power2.in',immediateRender:true},0)
+   .to('#lIn',{opacity:1,duration:.35},.6)
+   .fromTo('#s1',{opacity:0,y:30},{opacity:1,y:0,duration:.25},.35)
+   .to('#s1',{opacity:0,y:-30,duration:.2},.85)
+   .to('#lIn',{clipPath:'inset(0px 0px 0px 0px round 0px)',duration:.7,ease:'power2.inOut'},1)
+   .to('#bImg',{scale:16,duration:.7,ease:'power2.inOut'},1)
+   .fromTo('#lIn img',{scale:1.5},{scale:1,duration:1,ease:'power2.out'},.95)
+   .to('#illus',{opacity:1,duration:.2},1.3)
+   .fromTo('#s2',{opacity:0,y:30},{opacity:1,y:0,duration:.25},1.45)
+   .to('#lIn img',{xPercent:-4,scale:1.06,duration:.8},1.7)
+   .to('#s2',{opacity:0,y:-30,duration:.2},2.0)
+   .to('#lView',{opacity:1,duration:.4},2.1)
+   .fromTo('#lView img',{scale:1.2},{scale:1,duration:.9,ease:'power2.out'},2.1)
+   .fromTo('#s3',{opacity:0,y:30},{opacity:1,y:0,duration:.25},2.45)
+   .to({},{duration:.45});
+
+ gsap.fromTo('#stmt .wd',{opacity:.18},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#stmt',start:'top 80%',end:'bottom 45%',scrub:true}});
+ $$('.split-h').forEach(h=>gsap.from(h.querySelectorAll('.ln'),{yPercent:110,duration:1.1,ease:'power4.out',stagger:.12,scrollTrigger:{trigger:h,start:'top 86%'}}));
+ gsap.utils.toArray('.rv,.fhead p,.fpanel,.sintro p').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+ // floor explorer: building rises in, bands sweep once
+ gsap.fromTo('#bwrap',{clipPath:'inset(100% 0% 0% 0% round 26px)'},{clipPath:'inset(0% 0% 0% 0% round 26px)',duration:1.6,ease:'power4.inOut',scrollTrigger:{trigger:'#bwrap',start:'top 80%'}});
+ gsap.from('.band',{opacity:0,duration:.5,stagger:{each:.07,from:'end'},scrollTrigger:{trigger:'#bwrap',start:'top 50%'}});
+ // detail cards: cinematic reveal + parallax
+ gsap.utils.toArray('.dcard .im').forEach(im=>gsap.fromTo(im,{clipPath:'inset(20% 14% 20% 14% round 22px)'},{clipPath:'inset(0% 0% 0% 0% round 22px)',duration:1.4,ease:'power3.inOut',scrollTrigger:{trigger:im,start:'top 85%'}}));
+ gsap.utils.toArray('.px').forEach(im=>gsap.fromTo(im,{yPercent:0},{yPercent:+im.dataset.speed||-10,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+ // spaces: horizontal scroll on wide screens
+ const mq=gsap.matchMedia();
+ mq.add('(min-width:761px)',()=>{const tr=$('#strack');const dist=()=>tr.scrollWidth-innerWidth;
+  const h=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#spaces',start:'top top',end:()=>'+='+dist(),pin:'#spin',scrub:.6,invalidateOnRefresh:true}});
+  gsap.utils.toArray('.spanel img').forEach(im=>gsap.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:im.parentElement,containerAnimation:h,start:'left right',end:'right left',scrub:true}}));
+  gsap.utils.toArray('.spanel h3').forEach(t=>gsap.from(t,{yPercent:60,opacity:0,ease:'power3.out',scrollTrigger:{trigger:t.closest('.spanel'),containerAnimation:h,start:'left 75%',end:'left 35%',scrub:true}}))});
+ mq.add('(max-width:760px)',()=>{gsap.utils.toArray('.spanel').forEach(p=>gsap.from(p,{y:80,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 88%'}}))});
+ gsap.from('.vcard',{y:90,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.vcard',start:'top 85%'}});
+ gsap.from('footer .big',{yPercent:30,opacity:0,duration:1.4,ease:'power4.out',scrollTrigger:{trigger:'footer',start:'top 85%'}});
+});
+mm.add('(prefers-reduced-motion: reduce)',()=>{gsap.set('#lIn',{display:'none'})});
+addEventListener('load',()=>ScrollTrigger.refresh());
+let rT;$$('img[loading=lazy]').forEach(im=>im.addEventListener('load',()=>{clearTimeout(rT);rT=setTimeout(()=>ScrollTrigger.refresh(),200)}));
+})();
+</script>
+</body>
+</html>
